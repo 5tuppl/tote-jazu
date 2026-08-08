@@ -1,0 +1,12 @@
+{
+  "checkpoint_files_remaining": [],
+  "invocation_wall_clock_s": 245.05322449300002,
+  "phase_wall_clock_s": 243.0264072110001,
+  "seed": 3,
+  "systems": [
+    "lookup",
+    "sft_light",
+    "grpo",
+    "sft_full"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "config": {
+    "corpus": {
+      "seed": 7,
+      "size": 420,
+      "split_fraction": 0.8,
+      "split_seed": "run_seed"
+    },
+    "evaluation": {
+      "cer_aggregation": "mean_item_normalized_levenshtein",
+      "decode": "greedy",
+      "max_output_length": 20,
+      "std_ddof": 1
+    },
+    "experiment": "controlled_multiseed",
+    "grpo": {
+      "chunk_steps": 300,
+      "group_size": 6,
+      "kl_beta": 0.04,
+      "learning_rate": 0.0008,
+      "log_every": 50,
+      "monitoring_items": 30,
+      "steps": 1500,
+      "temperature_end": 0.6,
+      "temperature_start": 1.1
+    },
+    "model": {
+      "embedding_dim": 64,
+      "hidden_dim": 128
+    },
+    "output_dir": "results/runs/controlled_multiseed",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "sft": {
+      "batch_size": 1,
+      "full_steps": 2500,
+      "learning_rate": 0.001,
+      "light_steps": 900
+    }
+  },
+  "config_path": "configs/controlled_multiseed.json",
+  "device": "cpu",
+  "platform": "Linux-6.8.0-100-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "source_sha256": "6fe7a7df442ab7e45c55853d78cd2495c3e9204502497dd7e30432193e82b268",
+  "torch": "2.11.0+cu130"
+}
