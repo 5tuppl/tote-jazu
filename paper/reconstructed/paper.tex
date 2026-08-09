@@ -8,6 +8,11 @@
 \usepackage{cite}
 \IEEEoverridecommandlockouts
 
+% REVISION-JUDGMENT: The supplied summaries do not contain bibliographic,
+% corpus, model-dimension, or submitted-layout numbers. Those unchanged numbers
+% are preserved from the reconstructed submission; every revised result value
+% is generated programmatically from the specified JSON summaries.
+
 \begin{document}
 
 \title{Verifiable-Reward Reinforcement Learning for\\
@@ -31,21 +36,15 @@ transliteration}---mapping recognized Arabic-script characters to Cyrillic---as
 a sequence-level task amenable to reinforcement learning with a \emph{verifiable
 reward} (RLVR). We implement Group Relative Policy Optimization (GRPO) with a
 deterministic edit-distance verifier, a KL penalty to a supervised reference
-policy, and a short supervised warm-start, all trainable on CPU. On a controlled
-synthetic testbed with linguistically motivated homographs, GRPO reduces held-out
-character error rate (CER) of a lightly supervised base policy from $0.605$ to
-$0.418$ ($31\%$ relative) using only the reward signal. We report two strong
-baselines---a deterministic lookup table ($0.297$ CER) and a fully supervised
-model ($0.277$ CER)---that GRPO does not surpass on this near-deterministic cipher,
-and we argue this is the expected outcome: RLVR's value is concentrated in the
-ambiguous, noisy regime of real data. We then take that next step (Stage 1): on
-$900$ real Kazakh words transliterated by documented Töte jazu rules, a rule-based
-lookup table dominates clean-text transliteration (CER $0.110 \pm 0.012$ over five
-seeds) and, although OCR noise sharply narrows its lead, no supervised or RL model
-reliably surpasses it. GRPO is the weakest and most variable in both regimes---an
-honest negative, strengthened by a five-seed variance study, that we report rather
-than tune away. This is a work-in-progress feasibility study; all results are
-reproducible on CPU.
+policy, and a short supervised warm-start, all trainable on CPU. Under
+10-seed control, GRPO shows no significant improvement over its
+supervised base on either testbed, and on real Kazakh data the deterministic
+lookup table remains best under both clean and noisy input (clean-input CER
+$0.109 \pm 0.012$; noisy
+lookup-versus-SFT-full Holm-adjusted $p=0.00977$). This
+honest negative,
+strengthened by multi-seed variance analysis, is reported rather than tuned away.
+This is a work-in-progress feasibility study; all results are reproducible on CPU.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -76,8 +75,9 @@ math answer is checkable in recent RLVR work~\cite{deepseekmath}.
 This paper is a feasibility study with three contributions. (i) We give a
 CPU-trainable RLVR pipeline for post-OCR transliteration based on
 GRPO~\cite{deepseekmath} with an edit-distance verifier and a KL anchor to a
-supervised reference. (ii) On a controlled synthetic testbed we show that GRPO
-improves a lightly supervised base policy using the reward signal alone. (iii) We
+supervised reference. (ii) On a controlled synthetic testbed we evaluate GRPO
+against its lightly supervised base under 10-seed control and find no
+significant improvement. (iii) We
 report---rather than omit---two baselines that GRPO does not beat on this testbed,
 and we explain why, delimiting precisely the regime in which RLVR is expected to
 help and motivating the move to real data and a real OCR front-end.
@@ -93,7 +93,7 @@ recently noted the absence of any real-scan benchmark for it and resorted to
 synthetic image generation, motivating our focus on the script and on the
 post-recognition transliteration step.
 
-\textbf{Post-OCR correction.} Correcting recognizer output is a established
+\textbf{Post-OCR correction.} Correcting recognizer output is an established
 sub-field: the ICDAR 2019 competition~\cite{rigaud} standardized the task across
 nine languages, and Ramirez-Orta et al.~\cite{ramirezorta} obtained
 state-of-the-art results with ensembles of character-level sequence-to-sequence
@@ -115,6 +115,22 @@ GRPO~\cite{deepseekmath} removes the value network by using group-relative
 advantages and is the method we adopt. The defining feature of our setup is that
 the reward is a deterministic verifier (edit distance), not a learned reward
 model---directly suited to transliteration, where correctness is checkable.
+
+\textbf{Comparative position.} Along the supervision axis, the ICDAR
+benchmark frames correction around paired noisy and clean text~\cite{rigaud},
+and the character-level ensembles of Ramirez-Orta et al.~\cite{ramirezorta} are
+trained by supervised likelihood; here, SFT supplies only the warm-start and a
+sequence-level CER-derived reward supplies the RL signal. Along the verifier
+axis, the learned preference reward used in RLHF~\cite{instructgpt} differs from
+our deterministic string comparator, while verifiable-reward GRPO
+in DeepSeekMath~\cite{deepseekmath} is methodologically closer. Along the data
+axis, TrOCR~\cite{trocr} and KazakhOCR~\cite{gagnier} address visual recognition,
+whereas this study isolates downstream transliteration and still lacks real
+recognizer output. Along the baseline axis, our conclusions are explicitly
+conditioned on comparison with a per-glyph lookup table as well as learned
+models. To our knowledge, the remaining gap is a reproducible multi-seed test of
+deterministic-verifier RL for low-resource script transliteration that compares
+directly with a rule-based baseline under both clean and OCR-corrupted input.
 
 \section{Method}
 \subsection{Target pipeline}
@@ -148,10 +164,9 @@ with a KL penalty to the frozen SFT reference $\pi_{\mathrm{ref}}$,
  +\beta\,\widehat{\mathrm{KL}}\!\left(\pi_\theta\,\|\,\pi_{\mathrm{ref}}\right),
 \end{equation}
 with $\beta=0.04$ and the KL estimated on sampled tokens as
-$\log\pi_\theta(y)-\log\pi_{\mathrm{ref}}(y)$. The KL term is essential: without
-it, RL applied to an already-converged policy drifts and \emph{degrades} held-out
-accuracy. Sampling temperature is annealed from $1.1$ to $0.6$. The entire
-procedure runs on CPU.
+$\log\pi_\theta(y)-\log\pi_{\mathrm{ref}}(y)$. Sampling temperature is annealed
+from $1.1$ to $0.6$. The $\beta$ sensitivity analysis is reported in
+Section~\ref{sec:beta}. The entire procedure runs on CPU.
 
 \section{Experimental Setup}
 \subsection{Controlled testbed}
@@ -173,19 +188,32 @@ policy; (c) SFT$\rightarrow$GRPO, the light base refined by $1500$ GRPO steps;
 and (d) SFT (full), $2500$ supervised steps. During RL we monitor a $30$-word
 subset; the final table reports the full $84$-word held-out set.
 
+% REVISION-JUDGMENT: The controlled summary omits its training budgets; these
+% three controlled values are programmatically recovered from Configurations.
+% REVISION-JUDGMENT: The available sources identify CPU execution but do not
+% record a processor model; hardware is therefore reported at that granularity.
+\textbf{Reproducibility.} The controlled and Stage 1 multi-seed evaluations use
+seeds $0$--$9$ and run on CPU. The
+controlled budgets are SFT-light 900, SFT-full 2500,
+and GRPO 1500 steps; the Stage 1 budgets are SFT-light
+900, SFT-full 2500, and GRPO
+600 steps. All reported results regenerate from the
+committed scripts, configurations, and archived JSON summaries.
+
 \begin{table}[t]
-\caption{Held-out results on the controlled testbed (full $84$-word test set).
-Lower CER and higher exact-match are better.}
+\caption{Controlled held-out results over 10 seeds (mean $\pm$ sample
+std). The previously reported single-run values were not reproducible under seed
+control.}
 \label{tab:main}
 \centering
 \begin{tabular}{lcc}
 \toprule
 Method & Exact-match $\uparrow$ & CER $\downarrow$ \\
 \midrule
-Deterministic lookup table & 0.143 & 0.297 \\
-SFT (light, $900$) --- RL base & 0.036 & 0.605 \\
-\textbf{SFT$\rightarrow$GRPO (RLVR)} & \textbf{0.131} & \textbf{0.418} \\
-SFT (full, $2500$) & 0.286 & 0.277 \\
+Deterministic lookup table & .145$\pm$.027 & .311$\pm$.015 \\
+SFT (light) --- RL base & .108$\pm$.021 & .463$\pm$.064 \\
+SFT$\rightarrow$GRPO (RLVR) & .076$\pm$.048 & .528$\pm$.180 \\
+\textbf{SFT (full)} & \textbf{.229$\pm$.081} & \textbf{.293$\pm$.069} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -193,22 +221,31 @@ SFT (full, $2500$) & 0.286 & 0.277 \\
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{curve.pdf}
-\caption{GRPO learning curves on the held-out monitoring subset (n$=30$).
-Dashed: deterministic lookup table. Dotted: fully supervised model. RLVR
-steadily reduces CER over its supervised base but does not reach the stronger
-baselines on this near-deterministic cipher.}
+\caption{10-seed GRPO monitoring curves on the first
+30 held-out items for each seed. Solid lines show across-seed
+means and shaded bands show $\pm 1$ sample standard deviation. All
+10 seeds, including the 1 degenerate seed,
+are included. Horizontal lines are ten-seed means for lookup and SFT (full),
+recomputed from committed item-level predictions restricted to
+$\texttt{test\_index}<30$ so that the curves and references use
+the same evaluation subset. Mean CER does not improve as training proceeds, and
+across-seed variability widens.}
 \label{fig:curve}
 \end{figure}
 
 \section{Results}
-Table~\ref{tab:main} and Fig.~\ref{fig:curve} report the outcome. Using only the
-verifiable reward and a KL anchor, GRPO improves the light SFT base from $0.605$
-to $0.418$ CER ($31\%$ relative) and from $0.036$ to $0.131$ exact-match. This
-confirms that the RLVR machinery learns a real signal on CPU.
+Table~\ref{tab:main} and Fig.~\ref{fig:curve} report the controlled outcome.
+Across 10 seeds, the paired GRPO$-$SFT-light CER delta is not
+significant (exact Wilcoxon $W=19$, $p=0.432$).
+All reported raw $p$-values are exact two-sided Wilcoxon signed-rank values rather than asymptotic approximations; Holm-adjusted values are computed from these exact values.
+Training variance across seeds exceeds any effect attributable to GRPO, and
+1 of 10 seeds degenerates to CER 1.000.
 
 We deliberately report the two baselines GRPO does \emph{not} beat. The
-deterministic lookup table reaches $0.297$ CER, and full supervised training
-$0.277$. The narrow gap between these two is itself informative: even unlimited
+deterministic lookup table reaches 0.311
+$\pm$0.015 CER, and full supervised
+training 0.293
+$\pm$0.069. The narrow gap between these two is itself informative: even unlimited
 supervision barely improves on a trivial table, because the synthetic words have
 \emph{no morphological context} with which to disambiguate the shared-glyph
 pairs. On a near-deterministic mapping with no exploitable context, a
@@ -218,10 +255,19 @@ contradiction of it: RLVR is predicted to help precisely where the target is
 ambiguous and context-resolvable and where the input is noisy---neither of which
 the present testbed provides.
 
+\subsection{$\beta$ sensitivity}
+\label{sec:beta}
+The completed $\beta$ sweep covers 5 values
+($\beta\in\{0, 0.01, 0.04, 0.1, 0.25\}$) over 5 seeds per value. It shows no
+measurable effect on CER. Degeneration occurs in 2 of
+25 runs and is non-monotonic in $\beta$, so the sweep does not support treating
+the KL coefficient as essential at this scale.
+
 \begin{table}[t]
-\caption{Stage 1 held-out results on real Kazakh (5 seeds, mean $\pm$ std;
-$n=180$ test per seed). Training budget: SFT-light 900, SFT-full 2500, GRPO 600
-steps. Best mean per column in bold.}
+\caption{Stage 1 held-out results at the submitted training budget over
+10 seeds (mean $\pm$ population std): SFT-light
+900, SFT-full 2500, and GRPO
+600 steps. Best mean per column in bold.}
 \label{tab:stage1}
 \centering
 \scriptsize
@@ -232,10 +278,10 @@ steps. Best mean per column in bold.}
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
 Method & Exact $\uparrow$ & CER $\downarrow$ & Exact $\uparrow$ & CER $\downarrow$ \\
 \midrule
-Lookup table & \textbf{.632$\pm$.033} & \textbf{.110$\pm$.012} & \textbf{.287$\pm$.026} & \textbf{.222$\pm$.010} \\
-SFT (light) & .347$\pm$.045 & .262$\pm$.049 & .152$\pm$.016 & .383$\pm$.029 \\
-SFT (full) & .520$\pm$.079 & .144$\pm$.031 & .256$\pm$.031 & .302$\pm$.015 \\
-SFT$\rightarrow$GRPO & .261$\pm$.061 & .266$\pm$.043 & .103$\pm$.031 & .412$\pm$.040 \\
+Lookup table & \textbf{.623$\pm$.034} & \textbf{.109$\pm$.012} & \textbf{.283$\pm$.020} & \textbf{.218$\pm$.011} \\
+SFT (light) & .316$\pm$.057 & .282$\pm$.048 & .148$\pm$.032 & .394$\pm$.043 \\
+SFT (full) & .557$\pm$.079 & .137$\pm$.031 & .263$\pm$.049 & .294$\pm$.025 \\
+SFT$\rightarrow$GRPO & .241$\pm$.076 & .283$\pm$.055 & .110$\pm$.029 & .403$\pm$.037 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -254,7 +300,7 @@ maps to different Cyrillic depending on whole-word harmony. On this corpus the
 glyph for y/i carries only a $57\%$ majority reading, and $44\%$ of words are
 front-harmony---ambiguity a per-character table cannot resolve.
 
-We evaluate two input conditions over five random seeds: clean transliterations,
+We evaluate two input conditions over 10 random seeds: clean transliterations,
 and the same inputs corrupted by a simulated OCR noise channel ($\sim11.5\%$
 character substitution/deletion/insertion). Table~\ref{tab:stage1} and
 Fig.~\ref{fig:stage1} report mean $\pm$ std of CER and exact-match.
@@ -262,60 +308,100 @@ Fig.~\ref{fig:stage1} report mean $\pm$ std of CER and exact-match.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{stage1_curve.pdf}
-\caption{Stage 1 CER by method under clean vs. noisy input (5 seeds, mean $\pm$
-std error bars). The rule-based lookup table is strongest in both conditions;
-OCR noise narrows but does not close its lead, and SFT$\rightarrow$GRPO is the
-weakest and most variable.}
+% REVISION-JUDGMENT: src/make_stage1_figure.py is outside this turn's
+% write scope; make_camera_ready.py regenerates this JSON-driven equivalent.
+\caption{Stage 1 CER by method under clean vs. noisy input (10 seeds,
+mean $\pm$ std error bars). The rule-based lookup table is strongest in both
+conditions; GRPO is neutral relative to its base on clean input and worse, but
+not significantly so, under noisy input.}
 \label{fig:stage1}
 \end{figure}
 
-Three honest findings follow, now averaged over five seeds. (i) Clean-text
+Three honest findings follow, now averaged over 10 seeds. (i) Clean-text
 transliteration is largely rule-solvable: the lookup table attains the best mean
-CER ($0.110 \pm 0.012$) and is not beaten by any neural or RL variant.
-Low-resource OCR work that omits this trivial baseline can overstate the value of
-learned transliteration. (ii) Noise narrows the gap but does not close it: the
-lookup table loses more than half its exact-match under corruption
-($0.632\rightarrow0.287$) and its CER doubles ($0.110\rightarrow0.222$), while
-SFT (full) degrades far less and becomes competitive on noisy exact-match
-($0.256 \pm 0.031$ vs. $0.287 \pm 0.026$, overlapping within one standard
-deviation). We note that a single seed showed SFT (full) overtaking the table
-here; the five-seed average does not support that, and we report the corrected
-result---the gap closes but no learned method reliably surpasses the rule baseline
-at this scale. (iii) GRPO is the weakest and most variable: from a weak base, with
-a tiny GRU and CPU-budget training, RLVR has the worst mean CER in both conditions
-($0.266 \pm 0.043$ clean, $0.412 \pm 0.040$ noisy) and the largest spread---the
-variance itself quantifies the instability. We report this rather than tune it
-away. Realizing RLVR's benefit plausibly requires a stronger supervised base, a
-higher-capacity policy, KL/temperature tuning, and GPU-scale training---together
-with a real (rather than simulated) OCR front-end. These are the Stage 2
-objectives.
+CER (0.109 $\pm$ 0.012)
+and is not beaten by any neural or RL variant. Low-resource OCR work that omits
+this trivial baseline can overstate the value of learned transliteration.
+(ii) Noise narrows the gap but does not close it: the lookup table's exact-match
+changes from 0.623 to
+0.283, and its CER changes from
+0.109 to 0.218, while
+SFT (full) becomes competitive on noisy exact-match
+(0.263 $\pm$
+0.049 vs.
+0.283 $\pm$
+0.020). SFT (full) overtakes the clean
+lookup table in 2 of 10 seeds, but the
+average does not support a learned-method advantage.
+
+% REVISION-JUDGMENT: The work order says SFT-light has the larger clean-input
+% standard deviation; the JSON shows GRPO is larger on clean input and SFT-light
+% is larger on noisy input, so the prose follows the archived measurements.
+(iii) On clean input, GRPO is statistically neutral relative to SFT (light)
+(exact $p=0.922$);
+GRPO's CER standard deviation is 0.055, compared with
+0.048 for SFT (light). On noisy input, GRPO has worse mean CER
+(0.403 vs.
+0.394) but not significantly so
+(exact $p=0.375$),
+and SFT (light) has the larger standard deviation (0.043 vs.
+0.037). For SFT (full) versus lookup, the clean comparison has
+raw $p=0.0195$, adjusted to
+0.0586 in the four-test Stage 1 family and
+0.0781 in the
+five-test family including the controlled comparison. The noisy comparison has
+raw $p=0.00195$, adjusted to
+0.00781 and
+0.00977, respectively.
+Only the noisy lookup comparison survives Holm correction under either family
+definition. This remains an honest negative: the present scale does not show a
+reliable GRPO advantage.
+
+\textbf{Practical implications.} Given these results, a verifiable-reward
+post-corrector is not the right default for a near-deterministic mapping that a
+lookup table already handles, nor when the supervised base is weak and the
+verifier mainly restates known conversion rules. An archival Töte jazu
+digitisation pipeline built today would combine scan preprocessing and a real
+OCR front-end with deterministic orthographic normalization and lookup-based
+transliteration, then route ambiguous or low-confidence words to human review;
+learned post-correctors should be evaluated alongside, rather than silently
+replace, that rule-based path. An RLVR stage would be expected to earn its place
+only when genuine recognizer errors create ambiguity that word context can
+resolve, the supervised base is sufficiently strong, the deterministic verifier
+faithfully represents the correction objective, and controlled evaluation on
+authentic OCR output shows a consistent advantage over lookup and SFT.
 
 \section{Limitations and Future Work}
 \label{sec:limits}
 Two limitations bound the present results. First, although Stage 1 uses real
 Kazakh vocabulary, the Arabic-script side is produced by documented
 transliteration rules, not human-written or scanned text; it captures real
-morphology and harmony ambiguity but not authentic scribal variation. Second,
-the OCR noise is simulated: there is no real recognizer in the loop, so the error
-distribution is synthetic. The single Stage 2 objective that addresses both is a
-real OCR front-end: fine-tune a small TrOCR model~\cite{trocr} on rendered Töte
-jazu pages (feasible on a free cloud T4), then feed its genuine, error-bearing
-output to the RLVR post-corrector and re-evaluate against the lookup-table and SFT
-baselines~\cite{ramirezorta,rigaud}. We additionally plan multi-seed runs with
-variance reporting, an ablation of the KL coefficient $\beta$ and group size $G$,
-and a higher-capacity policy, since the negative GRPO result at toy scale may not
-hold at scale.
+morphology and harmony ambiguity but not authentic scribal variation. Second, the OCR noise is simulated: a uniform-rate channel independently samples
+character substitutions, deletions, and insertions rather than receiving errors
+from a recognizer. Real OCR confusions instead concentrate on visually similar
+glyph pairs, depend on character position, adjacent context, typeface, and scan
+degradation, and can be correlated within a word when segmentation or baseline
+failures affect several characters together. The simulated channel therefore
+tests tolerance to generic character corruption, but it cannot establish
+robustness to authentic recognizer errors or guarantee that the method ranking
+will persist when a recognizer is placed in the loop. The generality of the
+present noisy-input result is limited accordingly. Future work therefore retains
+a real OCR front-end:
+fine-tune a small TrOCR model~\cite{trocr} on rendered Töte jazu pages, then feed
+its genuine, error-bearing output to the RLVR post-corrector and re-evaluate
+against the lookup-table and SFT baselines~\cite{ramirezorta,rigaud}. Group size
+$G$ and sentence-level evaluation also remain to be studied.
 
 \section{Conclusion}
 We presented a CPU-trainable, fully reproducible RLVR pipeline (GRPO with a
 deterministic verifier and a KL-anchored reference) for post-OCR transliteration
-of Kazakh Arabic script. On the synthetic Stage 0 testbed, RLVR improves a weak
-supervised base from the reward signal alone; on real Kazakh data (Stage 1, five
-seeds) a rule-based lookup table remains strongest and RLVR does not surpass it,
-with OCR noise narrowing but not closing the gap. The contribution is an
-end-to-end, verifiable scaffold and an honest map---including the negative
-results---of where the work must go next (a real OCR front-end at larger scale),
-rather than a premature state-of-the-art claim on a toy task.
+of Kazakh Arabic script. Under 10-seed control, GRPO does not
+significantly improve its supervised base on the synthetic testbed or on real
+Kazakh data, where a rule-based lookup table remains strongest under both clean
+and noisy input. The contribution is an end-to-end, verifiable scaffold and an
+honest map---including the negative results---of where the work must go next (a
+real OCR front-end at larger scale), rather than a premature state-of-the-art
+claim on a toy task.
 
 \begin{thebibliography}{11}
 \bibitem{deepseekmath} Z. Shao \emph{et al.}, ``DeepSeekMath: Pushing the limits

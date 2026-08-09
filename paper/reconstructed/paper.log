@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.2.20)  9 AUG 2026 17:19
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.2.20)  9 AUG 2026 19:21
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -268,20 +268,20 @@ File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
 (./paper.aux)
 \openout1 = `paper.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
 
 -- Lines per column: 56 (exact).
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
@@ -306,13 +306,13 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-LaTeX Font Info:    Trying to load font information for U+msa on input line 36.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 43.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 36.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 43.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -322,19 +322,29 @@ f-dist/fonts/enc/dvips/base/8r.enc}
 
 
 ]
-<curve.pdf, id=15, 512.13406pt x 186.12411pt>
+<curve.pdf, id=15, 497.73604pt x 193.3511pt>
 File: curve.pdf Graphic file (type pdf)
 <use curve.pdf>
-Package pdftex.def Info: curve.pdf  used on input line 195.
-(pdftex.def)             Requested size: 252.0pt x 91.585pt.
- [2 <./curve.pdf>]
-<stage1_curve.pdf, id=36, 498.31985pt x 207.73961pt>
+Package pdftex.def Info: curve.pdf  used on input line 223.
+(pdftex.def)             Requested size: 252.0pt x 97.89082pt.
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 23
+2.
+ (/usr/share/texlive/texmf-dist/tex/latex/psnfss/t1pcr.fd
+File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
+)
+[2]
+Underfull \hbox (badness 6741) in paragraph at lines 260--265
+[]\T1/ptm/m/n/10 The com-pleted $\OML/cmm/m/it/10 ^^L$ \T1/ptm/m/n/10 sweep cov
+-ers 5 val-ues ($\OML/cmm/m/it/10 ^^L \OMS/cmsy/m/n/10 2
+ []
+
+<stage1_curve.pdf, id=25, 498.31985pt x 207.73961pt>
 File: stage1_curve.pdf Graphic file (type pdf)
 <use stage1_curve.pdf>
-Package pdftex.def Info: stage1_curve.pdf  used on input line 264.
+Package pdftex.def Info: stage1_curve.pdf  used on input line 310.
 (pdftex.def)             Requested size: 252.0pt x 105.0519pt.
- [3 <./stage1_curve.pdf>]
-Underfull \hbox (badness 3907) in paragraph at lines 333--335
+[3 <./curve.pdf> <./stage1_curve.pdf>]
+Underfull \hbox (badness 3907) in paragraph at lines 419--421
 []\T1/ptm/m/n/8 J. Schul-man \T1/ptm/m/it/8 et al.\T1/ptm/m/n/8 , ``Prox-i-mal 
 pol-icy op-ti-miza-tion al-go-rithms,''
  []
@@ -350,22 +360,20 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[4
-
-] (./paper.aux)
+[4] (./paper.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 3986 strings out of 476182
- 61160 string characters out of 5795595
+ 4023 strings out of 476182
+ 61670 string characters out of 5795595
  1943975 words of memory out of 5000000
- 25943 multiletter control sequences out of 15000+600000
- 677985 words of font info for 159 fonts, out of 8000000 for 9000
+ 25975 multiletter control sequences out of 15000+600000
+ 679250 words of font info for 163 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 57i,9n,65p,396b,258s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,9n,65p,669b,329s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texli
@@ -379,14 +387,14 @@ cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.
 pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></u
 sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/share
-/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-
-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/share/texlive/texmf-dist/fonts/typ
-e1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/ut
-mri8a.pfb>
-Output written on paper.pdf (4 pages, 236981 bytes).
+/texlive/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/share/texlive/texm
+f-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/ty
+pe1/urw/times/utmbi8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/
+utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on paper.pdf (4 pages, 246928 bytes).
 PDF statistics:
- 128 PDF objects out of 1000 (max. 8388607)
- 75 compressed objects within 1 object stream
+ 131 PDF objects out of 1000 (max. 8388607)
+ 78 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
  11 words of extra memory for PDF output out of 10000 (max. 10000000)
 
