@@ -1,0 +1,17 @@
+{
+  "checkpoint_files_remaining": [],
+  "condition": "noisy",
+  "degenerate": false,
+  "grpo_minus_sft_light_cer": 0.003033509700176351,
+  "invocation_wall_clock_s": 189.01347979700222,
+  "phase_wall_clock_s": 185.92268964400137,
+  "seed": 1,
+  "split_seed": 1,
+  "systems": [
+    "lookup",
+    "sft_light",
+    "grpo",
+    "sft_full"
+  ],
+  "training_seed": 1
+}

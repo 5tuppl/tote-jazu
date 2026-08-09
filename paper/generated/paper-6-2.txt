@@ -1,0 +1,250 @@
+    Verifiable-Reward Reinforcement Learning for
+  Post-OCR Transliteration of Kazakh Arabic Script
+           (Töte Jazu): A Feasibility Study
+                                                         Yerali Agibayev
+                                            Mathematical and Computational Science
+                                                     Astana IT University
+                                                     Astana, Kazakhstan
+                                                Email: 252410@astanait.edu.kz
+
+
+
+   Abstract—Töte jazu, the Arabic-script orthography historically   still faces an inherently ambiguous inverse mapping back to
+used to write Kazakh, is a low-resource target for optical char-    Cyrillic.
+acter recognition (OCR): no real-scan benchmark exists, and the
+                                                                       This motivates treating transliteration as a distinct, learnable
+script’s abjad nature creates systematic many-to-one ambiguities
+that a purely visual model cannot resolve. We study post-OCR        stage placed after the visual recognizer, and optimizing it for a
+transliteration—mapping recognized Arabic-script characters to      sequence-level metric (CER) rather than per-token likelihood.
+Cyrillic—as a sequence-level task amenable to reinforcement         Reinforcement learning with a verifiable reward (RLVR), in
+learning with a verifiable reward (RLVR). We implement Group        which a deterministic checker scores each sampled output and
+Relative Policy Optimization (GRPO) with a deterministic edit-
+                                                                    no learned reward model is used, is a natural fit: the correctness
+distance verifier, a KL penalty to a supervised reference policy,
+and a short supervised warm-start, all trainable on CPU. On a       of a transliteration is checkable by string comparison, exactly
+controlled synthetic testbed with linguistically motivated homo-    as a math answer is checkable in recent RLVR work [1].
+graphs, GRPO reduces held-out character error rate (CER) of a          This paper is a feasibility study with three contributions.
+lightly supervised base policy from 0.605 to 0.418 (31% relative)   (i) We give a CPU-trainable RLVR pipeline for post-OCR
+using only the reward signal. We report two strong baselines—a
+deterministic lookup table (0.297 CER) and a fully supervised       transliteration based on GRPO [1] with an edit-distance ver-
+model (0.277 CER)—that GRPO does not surpass on this near-          ifier and a KL anchor to a supervised reference. (ii) On a
+deterministic cipher, and we argue this is the expected outcome:    controlled synthetic testbed we show that GRPO improves a
+RLVR’s value is concentrated in the ambiguous, noisy regime         lightly supervised base policy using the reward signal alone.
+of real data. We then take that next step (Stage 1): on 900 real    (iii) We report—rather than omit—two baselines that GRPO
+Kazakh words transliterated by documented Töte jazu rules,
+a rule-based lookup table dominates clean-text transliteration      does not beat on this testbed, and we explain why, delimiting
+(CER 0.110 ± 0.012 over five seeds) and, although OCR noise         precisely the regime in which RLVR is expected to help and
+sharply narrows its lead, no supervised or RL model reliably        motivating the move to real data and a real OCR front-end.
+surpasses it. GRPO is the weakest and most variable in both
+regimes—an honest negative, strengthened by a five-seed variance
+study, that we report rather than tune away. This is a work-in-
+                                                                                          II. R ELATED W ORK
+progress feasibility study; all results are reproducible on CPU.
+                                                                       Kazakh and low-resource OCR. Most Kazakh OCR re-
+  Index Terms—low-resource OCR, transliteration, reinforce-         search targets the Cyrillic script. Nurseitov et al. [7] released
+ment learning, verifiable reward, GRPO, Kazakh, Arabic script       the HKR database of handwritten Kazakh and Russian text,
+                                                                    and Yeleussinov et al. [8] improved Kazakh Cyrillic hand-
+                                                                    writing recognition with GAN-based augmentation, reporting a
+                      I. I NTRODUCTION                              character error rate (CER) of 11.15%. The Arabic-script form
+   Kazakh has been written in three scripts over the last           of Kazakh (Töte jazu) is markedly less studied; Gagnier et
+century; the Arabic-based Töte jazu remains in use among            al. [9] recently noted the absence of any real-scan benchmark
+diaspora communities and in a large body of pre-Cyrillic            for it and resorted to synthetic image generation, motivating
+printed material. Digitizing this material requires OCR, but        our focus on the script and on the post-recognition transliter-
+the language is low-resource for this task in two compounding       ation step.
+ways. First, to our knowledge no public benchmark of real              Post-OCR correction. Correcting recognizer output is a
+scanned Töte jazu pages with ground-truth transcriptions ex-        established sub-field: the ICDAR 2019 competition [11] stan-
+ists; prior Kazakh Arabic-script OCR work relies on synthetic       dardized the task across nine languages, and Ramirez-Orta
+renderings. Second, the script is an abjad: short vowels are        et al. [10] obtained state-of-the-art results with ensembles of
+under-specified and several Cyrillic phonemes collapse onto a       character-level sequence-to-sequence models. These systems
+single Arabic-script form, so that a visually perfect recognizer    are trained by supervised likelihood; we instead optimize a
+sequence-level metric directly via reinforcement learning with                                      TABLE I
+a verifiable reward.                                                    H ELD - OUT RESULTS ON THE CONTROLLED TESTBED ( FULL 84- WORD
+                                                                         TEST SET ). L OWER CER AND HIGHER EXACT- MATCH ARE BETTER .
+   Transformer OCR and attention seq2seq. TrOCR [2]
+couples a vision-transformer encoder with a text-transformer                          Method                                               Exact-match ↑         CER ↓
+decoder and is the standard transfer-learning base for low-
+                                                                                      Deterministic lookup table                                 0.143           0.297
+resource scripts; the small variant is trainable on a single                          SFT (light, 900) — RL base                                 0.036           0.605
+commodity GPU, and is the intended front-end for our Stage 2.                         SFT→GRPO (RLVR)                                            0.131           0.418
+Our transliteration policy is a GRU encoder–decoder with                              SFT (full, 2500)                                           0.286           0.277
+dot-product attention [3], which lets the decoder align output
+character i to the relevant input position and generalize beyond                       (a) Character error rate                                      (b) Exact-match accuracy
+                                                                                                             SFT GRPO
+memorized training words.                                                   0.6                              Lookup table
+                                                                                                             SFT (full)                   0.25
+   Verifiable-reward RL. Policy-gradient methods [4], [5] and
+
+
+
+
+                                                                                                                            Exact-match
+                                                                            0.5                                                           0.20
+RL from human feedback [6] established the optimization ma-
+
+
+
+
+                                                                      CER
+                                                                                                                                          0.15
+chinery; GRPO [1] removes the value network by using group-                 0.4
+                                                                                                                                          0.10
+relative advantages and is the method we adopt. The defining                0.3                                                           0.05
+feature of our setup is that the reward is a deterministic verifier               0         500       1000         1500                          0        500       1000        1500
+                                                                                              GRPO step                                                     GRPO step
+(edit distance), not a learned reward model—directly suited to
+transliteration, where correctness is checkable.
+                                                                      Fig. 1. GRPO learning curves on the held-out monitoring subset (n= 30).
+                                                                      Dashed: deterministic lookup table. Dotted: fully supervised model. RLVR
+                         III. M ETHOD                                 steadily reduces CER over its supervised base but does not reach the stronger
+A. Target pipeline                                                    baselines on this near-deterministic cipher.
+
+   The intended system has three stages: (1) synthetic image
+rendering of Cyrillic Kazakh text through a script-conversion                                     IV. E XPERIMENTAL S ETUP
+cipher and Arabic-script fonts, with augmentation, to bootstrap
+                                                                      A. Controlled testbed
+training data; (2) a fine-tuned TrOCR recognizer producing
+Arabic-script text; and (3) an RLVR post-correction / translit-          Because no real aligned corpus is yet integrated, we evaluate
+eration module producing Cyrillic. Stages (1)–(2) are future          on a synthetic cipher that converts Cyrillic to a pseudo-
+work (Section VII); this paper isolates and validates stage (3).      Arabic alphabet. Crucially, the cipher is not a clean bijection:
+                                                                      five linguistically motivated letter pairs (front/back vowel and
+B. Policy and supervised warm-start                                   semivowel pairs that genuinely share one Arabic-script form,
+   The policy πθ is a bidirectional-GRU encoder and a GRU             e.g. the i/y and the close-vowel pairs) are mapped to a single
+decoder with dot-product attention (embedding 64, hidden              glyph, so the inverse task carries local, context-dependent
+128). Pure RL from a random initialization fails to leave the         ambiguity that mirrors real Töte jazu. We stress that this is
+cold-start region, so we apply a short supervised fine-tuning         a machinery testbed, not a linguistic claim. The corpus is 420
+(SFT) warm-start with teacher forcing before RL, matching             synthetic words, split 336/84 into train/test; source and target
+the SFT→RL recipe of modern alignment pipelines.                      vocabularies are 29 and 40 symbols.
+
+C. GRPO with a verifiable reward                                      B. Configurations
+   For a source string we sample a group of G = 6 candidate              We compare four systems on the same held-out set: (a) a
+transliterations. Each candidate y is scored by a deterministic       deterministic lookup table mapping each Arabic glyph to its
+verifier                                                              most frequent Cyrillic pre-image in the training split; (b) SFT
+                                                                      (light), 900 warm-start steps, used as the RL base policy; (c)
+         r(y, y ⋆ ) = 1 − CER(y, y ⋆ ) + 0.5 ⊮[y = y ⋆ ],
+                                      
+                                                            (1)       SFT→GRPO, the light base refined by 1500 GRPO steps; and
+                                                                      (d) SFT (full), 2500 supervised steps. During RL we monitor
+where CER is the normalized Levenshtein distance and y ⋆
+                                                                      a 30-word subset; the final table reports the full 84-word held-
+is the gold Cyrillic. Group-relative advantages Âi = (ri −
+                                                                      out set.
+r̄)/(σr +ε) replace a learned value function [1]. The objective
+combines the policy-gradient term with a KL penalty to the                                                    V. R ESULTS
+frozen SFT reference πref ,
+                  h            i                                         Table I and Fig. 1 report the outcome. Using only the
+         L = − E Â log πθ (y) + β KL(πc θ ∥ πref ) ,       (2)       verifiable reward and a KL anchor, GRPO improves the light
+                                                                      SFT base from 0.605 to 0.418 CER (31% relative) and from
+with β = 0.04 and the KL estimated on sampled tokens as               0.036 to 0.131 exact-match. This confirms that the RLVR
+log πθ (y) − log πref (y). The KL term is essential: without it,      machinery learns a real signal on CPU.
+RL applied to an already-converged policy drifts and degrades            We deliberately report the two baselines GRPO does not
+held-out accuracy. Sampling temperature is annealed from 1.1          beat. The deterministic lookup table reaches 0.297 CER, and
+to 0.6. The entire procedure runs on CPU.                             full supervised training 0.277. The narrow gap between these
+                              TABLE II                                                                        Stage 1: real Kazakh            CER by method (5 seeds, mean ± std)
+S TAGE 1 HELD - OUT RESULTS ON REAL K AZAKH (5 SEEDS , MEAN ± STD ;                                          Clean input
+                                                                                                       0.4   Noisy input (~11.5% OCR)
+
+
+
+
+                                                                          Character Error Rate (CER)
+n = 180 TEST PER SEED ). T RAINING BUDGET: SFT- LIGHT 900, SFT- FULL
+     2500, GRPO 600 STEPS . B EST MEAN PER COLUMN IN BOLD .
+                                                                                                       0.3
+                         Clean input            Noisy input (∼11.5%)                                   0.2
+ Method             Exact ↑        CER ↓        Exact ↑          CER ↓                                 0.1
+ Lookup table     .632±.033      .110±.012     .287±.026     .222±.010                                 0.0
+ SFT (light)      .347±.045      .262±.049     .152±.016     .383±.029                                          Lookup                    SFT               SFT          SFT GRPO
+                                                                                                                 table                  (light)            (full)          (RLVR)
+ SFT (full)       .520±.079      .144±.031     .256±.031     .302±.015
+ SFT→GRPO         .261±.061      .266±.043     .103±.031     .412±.040
+                                                                          Fig. 2. Stage 1 CER by method under clean vs. noisy input (5 seeds, mean
+                                                                          ± std error bars). The rule-based lookup table is strongest in both conditions;
+                                                                          OCR noise narrows but does not close its lead, and SFT→GRPO is the
+two is itself informative: even unlimited supervision barely              weakest and most variable.
+improves on a trivial table, because the synthetic words have
+no morphological context with which to disambiguate the                   note that a single seed showed SFT (full) overtaking the table
+shared-glyph pairs. On a near-deterministic mapping with no               here; the five-seed average does not support that, and we report
+exploitable context, a likelihood-trained or rule-based model             the corrected result—the gap closes but no learned method
+is the right tool, and RLVR’s exploration only adds variance.             reliably surpasses the rule baseline at this scale. (iii) GRPO
+This is the expected boundary of the method, not a contra-                is the weakest and most variable: from a weak base, with a
+diction of it: RLVR is predicted to help precisely where the              tiny GRU and CPU-budget training, RLVR has the worst mean
+target is ambiguous and context-resolvable and where the input            CER in both conditions (0.266 ± 0.043 clean, 0.412 ± 0.040
+is noisy—neither of which the present testbed provides.                   noisy) and the largest spread—the variance itself quantifies the
+           VI. S TAGE 1: R EAL -DATA E VALUATION                          instability. We report this rather than tune it away. Realizing
+                                                                          RLVR’s benefit plausibly requires a stronger supervised base,
+   We replace the synthetic cipher with real Kazakh vocab-
+                                                                          a higher-capacity policy, KL/temperature tuning, and GPU-
+ulary: the 900 most frequent Kazakh words from a public
+                                                                          scale training—together with a real (rather than simulated)
+frequency list1 , transliterated to Töte jazu by a rule-based
+                                                                          OCR front-end. These are the Stage 2 objectives.
+converter implementing documented orthography2 . The con-
+verter reproduces the genuinely non-local feature of the script:                                              VII. L IMITATIONS AND F UTURE W ORK
+front/back vowel pairs (a/ä, o/ö, u/ü, y/i) collapse to one base
+glyph and the front reading is signalled at the word level                   Two limitations bound the present results. First, although
+(a word-initial hamza, or the presence of e, k, g), so the                Stage 1 uses real Kazakh vocabulary, the Arabic-script side
+same glyph maps to different Cyrillic depending on whole-                 is produced by documented transliteration rules, not human-
+word harmony. On this corpus the glyph for y/i carries only a             written or scanned text; it captures real morphology and
+57% majority reading, and 44% of words are front-harmony—                 harmony ambiguity but not authentic scribal variation. Second,
+ambiguity a per-character table cannot resolve.                           the OCR noise is simulated: there is no real recognizer in the
+   We evaluate two input conditions over five random seeds:               loop, so the error distribution is synthetic. The single Stage 2
+clean transliterations, and the same inputs corrupted by a                objective that addresses both is a real OCR front-end: fine-
+simulated OCR noise channel (∼11.5% character substitu-                   tune a small TrOCR model [2] on rendered Töte jazu pages
+tion/deletion/insertion). Table II and Fig. 2 report mean ± std           (feasible on a free cloud T4), then feed its genuine, error-
+of CER and exact-match.                                                   bearing output to the RLVR post-corrector and re-evaluate
+   Three honest findings follow, now averaged over five seeds.            against the lookup-table and SFT baselines [10], [11]. We
+(i) Clean-text transliteration is largely rule-solvable: the              additionally plan multi-seed runs with variance reporting, an
+lookup table attains the best mean CER (0.110 ± 0.012) and                ablation of the KL coefficient β and group size G, and a
+is not beaten by any neural or RL variant. Low-resource OCR               higher-capacity policy, since the negative GRPO result at toy
+work that omits this trivial baseline can overstate the value of          scale may not hold at scale.
+learned transliteration. (ii) Noise narrows the gap but does
+                                                                                                                                 VIII. C ONCLUSION
+not close it: the lookup table loses more than half its exact-
+match under corruption (0.632 → 0.287) and its CER doubles                   We presented a CPU-trainable, fully reproducible RLVR
+(0.110 → 0.222), while SFT (full) degrades far less and                   pipeline (GRPO with a deterministic verifier and a KL-
+becomes competitive on noisy exact-match (0.256 ± 0.031 vs.               anchored reference) for post-OCR transliteration of Kazakh
+0.287±0.026, overlapping within one standard deviation). We               Arabic script. On the synthetic Stage 0 testbed, RLVR im-
+                                                                          proves a weak supervised base from the reward signal alone;
+  1 hermitdave/FrequencyWords, kk_50k (OpenSubtitles-derived).
+  2 Rules from Wikipedia “Kazakh alphabets” and the U.S. Library of
+                                                                          on real Kazakh data (Stage 1, five seeds) a rule-based lookup
+Congress Kazakh–Arabic romanization table; validated to reproduce cited   table remains strongest and RLVR does not surpass it, with
+examples exactly.                                                         OCR noise narrowing but not closing the gap. The contribution
+is an end-to-end, verifiable scaffold and an honest map—
+including the negative results—of where the work must go
+next (a real OCR front-end at larger scale), rather than a
+premature state-of-the-art claim on a toy task.
+                              R EFERENCES
+[1] Z. Shao et al., “DeepSeekMath: Pushing the limits of mathematical
+    reasoning in open language models,” arXiv:2402.03300, 2024.
+[2] M. Li et al., “TrOCR: Transformer-based optical character recogni-
+    tion with pre-trained models,” in Proc. AAAI, 2023, pp. 13094–13102.
+    arXiv:2109.10282.
+[3] D. Bahdanau, K. Cho, and Y. Bengio, “Neural machine translation
+    by jointly learning to align and translate,” in Proc. ICLR, 2015.
+    arXiv:1409.0473.
+[4] R. J. Williams, “Simple statistical gradient-following algorithms for
+    connectionist reinforcement learning,” Machine Learning, vol. 8, pp. 229–
+    256, 1992. doi:10.1007/BF00992696.
+[5] J. Schulman et al., “Proximal policy optimization algorithms,”
+    arXiv:1707.06347, 2017.
+[6] L. Ouyang et al., “Training language models to follow instructions with
+    human feedback,” in Proc. NeurIPS, 2022. arXiv:2203.02155.
+[7] D. Nurseitov, K. Bostanbekov, D. Kurmankhojayev, A. Alimova, A.
+    Abdallah, and R. Tolegenov, “Handwritten Kazakh and Russian (HKR)
+    database for text recognition,” Multimedia Tools and Applications, vol. 80,
+    pp. 33075–33097, 2021.
+[8] A. Yeleussinov, Y. Amirgaliyev, and L. Cherikbayeva, “Improving OCR
+    accuracy for Kazakh handwriting recognition using GAN models,” Ap-
+    plied Sciences, vol. 13, no. 9, art. 5677, 2023. doi:10.3390/app13095677.
+[9] J. Gagnier et al., “KazakhOCR: A synthetic benchmark for evaluating
+    multimodal models in low-resource Kazakh script OCR,” in Proc. Ab-
+    jadNLP Workshop, 2026.
+[10] J. A. Ramirez-Orta, E. Xamena, A. Maguitman, E. Milios, and A. J.
+    Soto, “Post-OCR document correction with large ensembles of character
+    sequence-to-sequence models,” in Proc. AAAI, vol. 36, 2022, pp. 11192–
+    11199.
+[11] C. Rigaud, A. Doucet, M. Coustaty, and J.-P. Moreux, “ICDAR 2019
+    competition on post-OCR text correction,” in Proc. ICDAR, IEEE, 2019,
+    pp. 1588–1593.
+

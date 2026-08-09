@@ -1,0 +1,18 @@
+{
+  "cer": 0.40822089947089946,
+  "chunk_steps": 300,
+  "exact_match": 0.06666666666666667,
+  "group_size": 6,
+  "kl_beta": 0.04,
+  "learning_rate": 0.0008,
+  "seed": 4,
+  "split_seed": 4,
+  "steps": 600,
+  "submitted_rng_reset": true,
+  "system": "grpo",
+  "temperature_end": 0.6,
+  "temperature_start": 1.1,
+  "test_items": 180,
+  "training_seed": 4,
+  "wall_clock_s": 89.45358105200285
+}

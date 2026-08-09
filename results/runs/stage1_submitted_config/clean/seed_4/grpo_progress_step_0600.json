@@ -1,0 +1,26 @@
+{
+  "cer": 0.21964285714285714,
+  "chunk_steps": 300,
+  "completed_steps": 600,
+  "exact_match": 0.3,
+  "monitoring_curve": [
+    {
+      "cer": 0.24746031746031746,
+      "exact": 0.3333333333333333,
+      "reward": 0.6666666865348816,
+      "step": 300
+    },
+    {
+      "cer": 0.237010582010582,
+      "exact": 0.23333333333333334,
+      "reward": 0.761904776096344,
+      "step": 599
+    }
+  ],
+  "seed": 4,
+  "split_seed": 4,
+  "system": "grpo",
+  "test_items": 180,
+  "training_seed": 4,
+  "wall_clock_s": 46.21494432900363
+}

@@ -1,0 +1,92 @@
+{
+  "family_name": "reported_ten_seed_primary_comparisons",
+  "family_size": 5,
+  "alpha": 0.05,
+  "family_definition": [
+    "controlled: GRPO CER versus SFT-light CER",
+    "Stage 1 clean: GRPO CER versus SFT-light CER",
+    "Stage 1 noisy: GRPO CER versus SFT-light CER",
+    "Stage 1 clean: SFT-full CER versus lookup CER",
+    "Stage 1 noisy: SFT-full CER versus lookup CER"
+  ],
+  "family_definition_reason": "The request says four tests but enumerates five statistical hypotheses. Clean and noisy lookup-versus-SFT-full comparisons have distinct p-values and are reported separately, so both must be separate family members. The family therefore contains all five explicitly enumerated ten-seed tests.",
+  "excluded": [
+    "all superseded five-seed Stage 1 tests",
+    "controlled lookup-versus-SFT-full ablation test"
+  ],
+  "method": {
+    "name": "Holm-Bonferroni step-down",
+    "ordering": "ascending raw exact p-value",
+    "adjustment": "max over preceding ordered tests of (family_size - rank + 1) times raw p, capped at 1"
+  },
+  "tests": [
+    {
+      "id": "stage1_noisy_sft_full_vs_lookup",
+      "source": "results/runs/stage1_multiseed/summary_10seed.json",
+      "source_path": "conditions.noisy.sft_full_minus_lookup.wilcoxon_signed_rank",
+      "alternative": "two-sided",
+      "holm_rank": 1,
+      "holm_multiplier": 5,
+      "raw_exact_p_value": 0.001953125,
+      "raw_exact_p_value_fraction": "2/1024",
+      "holm_adjusted_p_value": 0.009765625,
+      "reject_at_0_05": true,
+      "direction": "positive SFT-full-minus-lookup CER delta favors lookup"
+    },
+    {
+      "id": "stage1_clean_sft_full_vs_lookup",
+      "source": "results/runs/stage1_multiseed/summary_10seed.json",
+      "source_path": "conditions.clean.sft_full_minus_lookup.wilcoxon_signed_rank",
+      "alternative": "two-sided",
+      "holm_rank": 2,
+      "holm_multiplier": 4,
+      "raw_exact_p_value": 0.048828125,
+      "raw_exact_p_value_fraction": "50/1024",
+      "holm_adjusted_p_value": 0.1953125,
+      "reject_at_0_05": false,
+      "direction": "positive SFT-full-minus-lookup CER delta favors lookup"
+    },
+    {
+      "id": "stage1_clean_grpo_vs_sft_light",
+      "source": "results/runs/stage1_multiseed/summary_10seed.json",
+      "source_path": "conditions.clean.grpo_minus_sft_light.wilcoxon_signed_rank",
+      "alternative": "two-sided",
+      "holm_rank": 3,
+      "holm_multiplier": 3,
+      "raw_exact_p_value": 0.130859375,
+      "raw_exact_p_value_fraction": "134/1024",
+      "holm_adjusted_p_value": 0.392578125,
+      "reject_at_0_05": false,
+      "direction": "positive GRPO-minus-SFT-light CER delta favors SFT-light"
+    },
+    {
+      "id": "stage1_noisy_grpo_vs_sft_light",
+      "source": "results/runs/stage1_multiseed/summary_10seed.json",
+      "source_path": "conditions.noisy.grpo_minus_sft_light.wilcoxon_signed_rank",
+      "alternative": "two-sided",
+      "holm_rank": 4,
+      "holm_multiplier": 2,
+      "raw_exact_p_value": 0.275390625,
+      "raw_exact_p_value_fraction": "282/1024",
+      "holm_adjusted_p_value": 0.55078125,
+      "reject_at_0_05": false,
+      "direction": "positive GRPO-minus-SFT-light CER delta favors SFT-light"
+    },
+    {
+      "id": "controlled_grpo_vs_sft_light",
+      "source": "results/runs/controlled_multiseed/summary_10seed.json",
+      "source_path": "wilcoxon_signed_rank",
+      "alternative": "two-sided",
+      "holm_rank": 5,
+      "holm_multiplier": 1,
+      "raw_exact_p_value": 0.431640625,
+      "raw_exact_p_value_fraction": "442/1024",
+      "holm_adjusted_p_value": 0.55078125,
+      "reject_at_0_05": false,
+      "direction": "positive GRPO-minus-SFT-light CER delta favors SFT-light"
+    }
+  ],
+  "rejections": [
+    "stage1_noisy_sft_full_vs_lookup"
+  ]
+}
