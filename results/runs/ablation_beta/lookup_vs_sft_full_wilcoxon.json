@@ -1,0 +1,97 @@
+{
+  "conclusion": "SFT-full's CER advantage over lookup is not statistically significant.",
+  "delta_definition": "SFT-full CER minus lookup CER; negative favors SFT-full",
+  "lookup_better_seeds": 3,
+  "mean_delta": -0.018072562358276638,
+  "median_delta": -0.03159722222222219,
+  "paired_results": [
+    {
+      "lookup_cer": 0.3040249433106576,
+      "seed": 0,
+      "sft_full_better": true,
+      "sft_full_cer": 0.23802437641723356,
+      "sft_full_minus_lookup_cer": -0.06600056689342404
+    },
+    {
+      "lookup_cer": 0.3083049886621315,
+      "seed": 1,
+      "sft_full_better": true,
+      "sft_full_cer": 0.22043650793650793,
+      "sft_full_minus_lookup_cer": -0.08786848072562359
+    },
+    {
+      "lookup_cer": 0.305031179138322,
+      "seed": 2,
+      "sft_full_better": true,
+      "sft_full_cer": 0.3038973922902494,
+      "sft_full_minus_lookup_cer": -0.0011337868480725821
+    },
+    {
+      "lookup_cer": 0.29685374149659866,
+      "seed": 3,
+      "sft_full_better": true,
+      "sft_full_cer": 0.25392573696145126,
+      "sft_full_minus_lookup_cer": -0.04292800453514739
+    },
+    {
+      "lookup_cer": 0.32414965986394556,
+      "seed": 4,
+      "sft_full_better": true,
+      "sft_full_cer": 0.23221371882086167,
+      "sft_full_minus_lookup_cer": -0.09193594104308389
+    },
+    {
+      "lookup_cer": 0.2984835600907029,
+      "seed": 5,
+      "sft_full_better": false,
+      "sft_full_cer": 0.35728458049886624,
+      "sft_full_minus_lookup_cer": 0.05880102040816332
+    },
+    {
+      "lookup_cer": 0.34406179138321996,
+      "seed": 6,
+      "sft_full_better": false,
+      "sft_full_cer": 0.42317176870748296,
+      "sft_full_minus_lookup_cer": 0.079109977324263
+    },
+    {
+      "lookup_cer": 0.3042942176870748,
+      "seed": 7,
+      "sft_full_better": false,
+      "sft_full_cer": 0.369515306122449,
+      "sft_full_minus_lookup_cer": 0.06522108843537416
+    },
+    {
+      "lookup_cer": 0.30063775510204077,
+      "seed": 8,
+      "sft_full_better": true,
+      "sft_full_cer": 0.2803713151927438,
+      "sft_full_minus_lookup_cer": -0.020266439909296996
+    },
+    {
+      "lookup_cer": 0.32209467120181406,
+      "seed": 9,
+      "sft_full_better": true,
+      "sft_full_cer": 0.24837018140589567,
+      "sft_full_minus_lookup_cer": -0.07372448979591839
+    }
+  ],
+  "sft_full_better_seeds": 7,
+  "source": "results/runs/controlled_multiseed/metrics_10seed.csv",
+  "wilcoxon_signed_rank": {
+    "absolute_rank_ties": false,
+    "alternative": "two-sided",
+    "exact_p_value": 0.322265625,
+    "exact_p_value_fraction": "330/1024",
+    "extreme_assignments": 330,
+    "method": "exact enumeration of all sign assignments",
+    "n_nonzero": 10,
+    "n_total": 10,
+    "significant_at_0_05": false,
+    "statistic": 17.0,
+    "total_assignments": 1024,
+    "w_minus": 38.0,
+    "w_plus": 17.0,
+    "zero_method": "discard zero deltas"
+  }
+}

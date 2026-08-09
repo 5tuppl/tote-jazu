@@ -1,0 +1,9 @@
+{
+  "exceeds_limit": true,
+  "pilot_beta": 0.04,
+  "pilot_phase_wall_clock_s": 759.0934932349992,
+  "pilot_seed": 0,
+  "projected_total_seconds": 18977.33733087498,
+  "projection_limit_seconds": 7200,
+  "total_cells": 25
+}

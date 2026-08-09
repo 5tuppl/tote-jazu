@@ -1,0 +1,56 @@
+{
+  "cer": 1.0,
+  "chunk_steps": 300,
+  "completed_steps": 900,
+  "exact_match": 0.0,
+  "monitoring_curve": [
+    {
+      "cer": 0.6691269841269841,
+      "exact": 0.03333333333333333,
+      "reward": 0.0,
+      "step": 600
+    },
+    {
+      "cer": 0.7118253968253968,
+      "exact": 0.06666666666666667,
+      "reward": 0.3333333432674408,
+      "step": 650
+    },
+    {
+      "cer": 1.0,
+      "exact": 0.0,
+      "reward": 0.0,
+      "step": 700
+    },
+    {
+      "cer": 1.0,
+      "exact": 0.0,
+      "reward": 0.0,
+      "step": 750
+    },
+    {
+      "cer": 1.0,
+      "exact": 0.0,
+      "reward": 0.0,
+      "step": 800
+    },
+    {
+      "cer": 1.0,
+      "exact": 0.0,
+      "reward": 0.0,
+      "step": 850
+    },
+    {
+      "cer": 1.0,
+      "exact": 0.0,
+      "reward": 0.0,
+      "step": 899
+    }
+  ],
+  "seed": 4,
+  "split_seed": 4,
+  "system": "grpo",
+  "test_items": 84,
+  "training_seed": 4,
+  "wall_clock_s": 87.24389897299989
+}

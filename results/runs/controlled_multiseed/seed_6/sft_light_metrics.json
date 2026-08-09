@@ -1,0 +1,12 @@
+{
+  "cer": 0.4443168934240363,
+  "exact_match": 0.08333333333333333,
+  "learning_rate": 0.001,
+  "seed": 6,
+  "split_seed": 6,
+  "steps": 900,
+  "system": "sft_light",
+  "test_items": 84,
+  "training_seed": 6,
+  "wall_clock_s": 10.348698943000272
+}

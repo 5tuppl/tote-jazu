@@ -1,0 +1,45 @@
+{
+  "ablation_all_chunks": {
+    "count": 125,
+    "max_s": 161.2260837220001,
+    "mean_s": 47.863845788295905,
+    "median_s": 40.345214115999624,
+    "min_s": 34.293955756002106,
+    "sample_std_s": 24.00171289089617,
+    "sum_s": 5982.980723536988
+  },
+  "ablation_approved_invocation_excluding_resumed_pilot": {
+    "count": 120,
+    "max_s": 104.40900623000016,
+    "mean_s": 43.834417693591575,
+    "median_s": 40.23921952699948,
+    "min_s": 34.293955756002106,
+    "sample_std_s": 13.690203477941818,
+    "sum_s": 5260.130123230989
+  },
+  "ablation_pilot_cell": {
+    "count": 5,
+    "max_s": 161.2260837220001,
+    "mean_s": 144.57012006119984,
+    "median_s": 143.65769987400017,
+    "min_s": 133.448143702999,
+    "sample_std_s": 10.273075226351375,
+    "sum_s": 722.8506003059993
+  },
+  "approved_vs_controlled_mean_delta_s": -5.996806288048461,
+  "approved_vs_controlled_mean_ratio": 0.8796576562065194,
+  "earlier_controlled_multiseed": {
+    "count": 50,
+    "max_s": 174.4224066810001,
+    "mean_s": 49.831223981640036,
+    "median_s": 41.08307959500007,
+    "min_s": 37.48859275599989,
+    "sample_std_s": 26.521838225642394,
+    "sum_s": 2491.5611990820016
+  },
+  "notes": [
+    "The approved invocation resumed beta=0.04 seed=0 as complete, so its five pilot chunks are excluded from the approved-invocation comparison.",
+    "All standard deviations are sample standard deviations.",
+    "Per-chunk source records are consolidated in chunk_wall_clock.csv."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "experiment": "ablation_beta",
+  "seeds": [0, 1, 2, 3, 4],
+  "beta_values": [0.0, 0.01, 0.04, 0.1, 0.25],
+  "paper_beta": 0.04,
+  "pilot": {
+    "seed": 0,
+    "beta": 0.04,
+    "projection_limit_seconds": 7200
+  },
+  "corpus": {
+    "size": 420,
+    "seed": 7,
+    "split_fraction": 0.8,
+    "split_seed": "run_seed"
+  },
+  "model": {
+    "embedding_dim": 64,
+    "hidden_dim": 128
+  },
+  "sft": {
+    "learning_rate": 0.001,
+    "light_steps": 900,
+    "full_steps": 2500,
+    "batch_size": 1
+  },
+  "grpo": {
+    "steps": 1500,
+    "chunk_steps": 300,
+    "group_size": 6,
+    "learning_rate": 0.0008,
+    "kl_beta": 0.04,
+    "temperature_start": 1.1,
+    "temperature_end": 0.6,
+    "log_every": 50,
+    "monitoring_items": 30
+  },
+  "evaluation": {
+    "decode": "greedy",
+    "max_output_length": 20,
+    "cer_aggregation": "mean_item_normalized_levenshtein",
+    "std_ddof": 1,
+    "degenerate_cer_threshold": 0.9
+  },
+  "lookup_sft_full_metrics": "results/runs/controlled_multiseed/metrics_10seed.csv",
+  "output_dir": "results/runs/ablation_beta"
+}

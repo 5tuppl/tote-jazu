@@ -1,0 +1,459 @@
+{
+  "beta_values": [
+    0.0,
+    0.01,
+    0.04,
+    0.1,
+    0.25
+  ],
+  "cells": [
+    {
+      "beta": 0.0,
+      "checkpoint_files_remaining": [],
+      "degenerate": false,
+      "grpo_cer": 0.44869614512471656,
+      "grpo_exact_match": 0.15476190476190477,
+      "grpo_minus_sft_light_cer": 0.018976757369614572,
+      "invocation_wall_clock_s": 268.19985300900044,
+      "phase_wall_clock_s": 265.75569456599624,
+      "seed": 0,
+      "sft_light_cer": 0.429719387755102,
+      "sft_light_exact_match": 0.08333333333333333
+    },
+    {
+      "beta": 0.0,
+      "checkpoint_files_remaining": [],
+      "degenerate": false,
+      "grpo_cer": 0.4824829931972789,
+      "grpo_exact_match": 0.05952380952380952,
+      "grpo_minus_sft_light_cer": 0.10133219954648526,
+      "invocation_wall_clock_s": 239.48190901399903,
+      "phase_wall_clock_s": 237.41753272699862,
+      "seed": 1,
+      "sft_light_cer": 0.38115079365079363,
+      "sft_light_exact_match": 0.15476190476190477
+    },
+    {
+      "beta": 0.0,
+      "checkpoint_files_remaining": [],
+      "degenerate": false,
+      "grpo_cer": 0.41054421768707483,
+      "grpo_exact_match": 0.13095238095238096,
+      "grpo_minus_sft_light_cer": -0.0941043083900227,
+      "invocation_wall_clock_s": 224.41743477599994,
+      "phase_wall_clock_s": 222.56111775200043,
+      "seed": 2,
+      "sft_light_cer": 0.5046485260770975,
+      "sft_light_exact_match": 0.09523809523809523
+    },
+    {
+      "beta": 0.0,
+      "checkpoint_files_remaining": [],
+      "degenerate": false,
+      "grpo_cer": 0.4760770975056689,
+      "grpo_exact_match": 0.05952380952380952,
+      "grpo_minus_sft_light_cer": -0.034708049886621295,
+      "invocation_wall_clock_s": 232.6985342200005,
+      "phase_wall_clock_s": 230.68760297099834,
+      "seed": 3,
+      "sft_light_cer": 0.5107851473922902,
+      "sft_light_exact_match": 0.10714285714285714
+    },
+    {
+      "beta": 0.0,
+      "checkpoint_files_remaining": [],
+      "degenerate": false,
+      "grpo_cer": 0.39329648526077093,
+      "grpo_exact_match": 0.16666666666666666,
+      "grpo_minus_sft_light_cer": -0.09166666666666667,
+      "invocation_wall_clock_s": 236.66772558199955,
+      "phase_wall_clock_s": 234.81720104500164,
+      "seed": 4,
+      "sft_light_cer": 0.4849631519274376,
+      "sft_light_exact_match": 0.11904761904761904
+    },
+    {
+      "beta": 0.01,
+      "checkpoint_files_remaining": [],
+      "degenerate": false,
+      "grpo_cer": 0.4065759637188209,
+      "grpo_exact_match": 0.16666666666666666,
+      "grpo_minus_sft_light_cer": -0.023143424036281113,
+      "invocation_wall_clock_s": 220.69662398499895,
+      "phase_wall_clock_s": 218.65246044399828,
+      "seed": 0,
+      "sft_light_cer": 0.429719387755102,
+      "sft_light_exact_match": 0.08333333333333333
+    },
+    {
+      "beta": 0.01,
+      "checkpoint_files_remaining": [],
+      "degenerate": false,
+      "grpo_cer": 0.3635204081632653,
+      "grpo_exact_match": 0.20238095238095238,
+      "grpo_minus_sft_light_cer": -0.01763038548752832,
+      "invocation_wall_clock_s": 231.0958183549992,
+      "phase_wall_clock_s": 229.01896078599748,
+      "seed": 1,
+      "sft_light_cer": 0.38115079365079363,
+      "sft_light_exact_match": 0.15476190476190477
+    },
+    {
+      "beta": 0.01,
+      "checkpoint_files_remaining": [],
+      "degenerate": false,
+      "grpo_cer": 0.5196853741496599,
+      "grpo_exact_match": 0.09523809523809523,
+      "grpo_minus_sft_light_cer": 0.015036848072562337,
+      "invocation_wall_clock_s": 274.93531985699883,
+      "phase_wall_clock_s": 272.3946143639987,
+      "seed": 2,
+      "sft_light_cer": 0.5046485260770975,
+      "sft_light_exact_match": 0.09523809523809523
+    },
+    {
+      "beta": 0.01,
+      "checkpoint_files_remaining": [],
+      "degenerate": false,
+      "grpo_cer": 0.4808248299319728,
+      "grpo_exact_match": 0.07142857142857142,
+      "grpo_minus_sft_light_cer": -0.02996031746031741,
+      "invocation_wall_clock_s": 260.049392627001,
+      "phase_wall_clock_s": 257.6040986129974,
+      "seed": 3,
+      "sft_light_cer": 0.5107851473922902,
+      "sft_light_exact_match": 0.10714285714285714
+    },
+    {
+      "beta": 0.01,
+      "checkpoint_files_remaining": [],
+      "degenerate": false,
+      "grpo_cer": 0.4480442176870748,
+      "grpo_exact_match": 0.10714285714285714,
+      "grpo_minus_sft_light_cer": -0.0369189342403628,
+      "invocation_wall_clock_s": 230.63287133099948,
+      "phase_wall_clock_s": 228.71372860800147,
+      "seed": 4,
+      "sft_light_cer": 0.4849631519274376,
+      "sft_light_exact_match": 0.11904761904761904
+    },
+    {
+      "beta": 0.04,
+      "checkpoint_files_remaining": [],
+      "degenerate": false,
+      "grpo_cer": 0.4659438775510204,
+      "grpo_exact_match": 0.05952380952380952,
+      "grpo_minus_sft_light_cer": 0.03622448979591841,
+      "invocation_wall_clock_s": 764.2231508080004,
+      "phase_wall_clock_s": 759.0934932349992,
+      "seed": 0,
+      "sft_light_cer": 0.429719387755102,
+      "sft_light_exact_match": 0.08333333333333333
+    },
+    {
+      "beta": 0.04,
+      "checkpoint_files_remaining": [],
+      "degenerate": true,
+      "grpo_cer": 1.0,
+      "grpo_exact_match": 0.0,
+      "grpo_minus_sft_light_cer": 0.6188492063492064,
+      "invocation_wall_clock_s": 413.2878729900003,
+      "phase_wall_clock_s": 409.74457510999855,
+      "seed": 1,
+      "sft_light_cer": 0.38115079365079363,
+      "sft_light_exact_match": 0.15476190476190477
+    },
+    {
+      "beta": 0.04,
+      "checkpoint_files_remaining": [],
+      "degenerate": false,
+      "grpo_cer": 0.5428004535147393,
+      "grpo_exact_match": 0.05952380952380952,
+      "grpo_minus_sft_light_cer": 0.03815192743764173,
+      "invocation_wall_clock_s": 202.29401333399983,
+      "phase_wall_clock_s": 200.48590064699965,
+      "seed": 2,
+      "sft_light_cer": 0.5046485260770975,
+      "sft_light_exact_match": 0.09523809523809523
+    },
+    {
+      "beta": 0.04,
+      "checkpoint_files_remaining": [],
+      "degenerate": false,
+      "grpo_cer": 0.3897534013605442,
+      "grpo_exact_match": 0.14285714285714285,
+      "grpo_minus_sft_light_cer": -0.12103174603174599,
+      "invocation_wall_clock_s": 212.94412203999855,
+      "phase_wall_clock_s": 211.0395887979994,
+      "seed": 3,
+      "sft_light_cer": 0.5107851473922902,
+      "sft_light_exact_match": 0.10714285714285714
+    },
+    {
+      "beta": 0.04,
+      "checkpoint_files_remaining": [],
+      "degenerate": false,
+      "grpo_cer": 0.41101190476190474,
+      "grpo_exact_match": 0.13095238095238096,
+      "grpo_minus_sft_light_cer": -0.07395124716553286,
+      "invocation_wall_clock_s": 206.9726837820017,
+      "phase_wall_clock_s": 205.1265745050041,
+      "seed": 4,
+      "sft_light_cer": 0.4849631519274376,
+      "sft_light_exact_match": 0.11904761904761904
+    },
+    {
+      "beta": 0.1,
+      "checkpoint_files_remaining": [],
+      "degenerate": false,
+      "grpo_cer": 0.44518140589569155,
+      "grpo_exact_match": 0.11904761904761904,
+      "grpo_minus_sft_light_cer": 0.015462018140589562,
+      "invocation_wall_clock_s": 198.09041055600028,
+      "phase_wall_clock_s": 196.33630978499787,
+      "seed": 0,
+      "sft_light_cer": 0.429719387755102,
+      "sft_light_exact_match": 0.08333333333333333
+    },
+    {
+      "beta": 0.1,
+      "checkpoint_files_remaining": [],
+      "degenerate": false,
+      "grpo_cer": 0.47586451247165534,
+      "grpo_exact_match": 0.08333333333333333,
+      "grpo_minus_sft_light_cer": 0.09471371882086171,
+      "invocation_wall_clock_s": 189.89616030600155,
+      "phase_wall_clock_s": 188.20320314000128,
+      "seed": 1,
+      "sft_light_cer": 0.38115079365079363,
+      "sft_light_exact_match": 0.15476190476190477
+    },
+    {
+      "beta": 0.1,
+      "checkpoint_files_remaining": [],
+      "degenerate": false,
+      "grpo_cer": 0.5089285714285714,
+      "grpo_exact_match": 0.08333333333333333,
+      "grpo_minus_sft_light_cer": 0.00428004535147386,
+      "invocation_wall_clock_s": 188.48101871499966,
+      "phase_wall_clock_s": 186.7902231400003,
+      "seed": 2,
+      "sft_light_cer": 0.5046485260770975,
+      "sft_light_exact_match": 0.09523809523809523
+    },
+    {
+      "beta": 0.1,
+      "checkpoint_files_remaining": [],
+      "degenerate": false,
+      "grpo_cer": 0.4174319727891157,
+      "grpo_exact_match": 0.08333333333333333,
+      "grpo_minus_sft_light_cer": -0.0933531746031745,
+      "invocation_wall_clock_s": 192.1907711370004,
+      "phase_wall_clock_s": 190.47660823899787,
+      "seed": 3,
+      "sft_light_cer": 0.5107851473922902,
+      "sft_light_exact_match": 0.10714285714285714
+    },
+    {
+      "beta": 0.1,
+      "checkpoint_files_remaining": [],
+      "degenerate": true,
+      "grpo_cer": 1.0,
+      "grpo_exact_match": 0.0,
+      "grpo_minus_sft_light_cer": 0.5150368480725624,
+      "invocation_wall_clock_s": 371.50179889100036,
+      "phase_wall_clock_s": 368.19416050899963,
+      "seed": 4,
+      "sft_light_cer": 0.4849631519274376,
+      "sft_light_exact_match": 0.11904761904761904
+    },
+    {
+      "beta": 0.25,
+      "checkpoint_files_remaining": [],
+      "degenerate": false,
+      "grpo_cer": 0.5019699546485261,
+      "grpo_exact_match": 0.09523809523809523,
+      "grpo_minus_sft_light_cer": 0.07225056689342413,
+      "invocation_wall_clock_s": 200.1506188500025,
+      "phase_wall_clock_s": 198.40068643000268,
+      "seed": 0,
+      "sft_light_cer": 0.429719387755102,
+      "sft_light_exact_match": 0.08333333333333333
+    },
+    {
+      "beta": 0.25,
+      "checkpoint_files_remaining": [],
+      "degenerate": false,
+      "grpo_cer": 0.5114795918367347,
+      "grpo_exact_match": 0.08333333333333333,
+      "grpo_minus_sft_light_cer": 0.13032879818594112,
+      "invocation_wall_clock_s": 196.27173159499944,
+      "phase_wall_clock_s": 194.6555600970023,
+      "seed": 1,
+      "sft_light_cer": 0.38115079365079363,
+      "sft_light_exact_match": 0.15476190476190477
+    },
+    {
+      "beta": 0.25,
+      "checkpoint_files_remaining": [],
+      "degenerate": false,
+      "grpo_cer": 0.4212443310657596,
+      "grpo_exact_match": 0.07142857142857142,
+      "grpo_minus_sft_light_cer": -0.08340419501133794,
+      "invocation_wall_clock_s": 189.9936242699987,
+      "phase_wall_clock_s": 188.27983760499774,
+      "seed": 2,
+      "sft_light_cer": 0.5046485260770975,
+      "sft_light_exact_match": 0.09523809523809523
+    },
+    {
+      "beta": 0.25,
+      "checkpoint_files_remaining": [],
+      "degenerate": false,
+      "grpo_cer": 0.6232001133786848,
+      "grpo_exact_match": 0.08333333333333333,
+      "grpo_minus_sft_light_cer": 0.11241496598639455,
+      "invocation_wall_clock_s": 194.75366184900122,
+      "phase_wall_clock_s": 192.87775953499658,
+      "seed": 3,
+      "sft_light_cer": 0.5107851473922902,
+      "sft_light_exact_match": 0.10714285714285714
+    },
+    {
+      "beta": 0.25,
+      "checkpoint_files_remaining": [],
+      "degenerate": false,
+      "grpo_cer": 0.47165532879818595,
+      "grpo_exact_match": 0.08333333333333333,
+      "grpo_minus_sft_light_cer": -0.013307823129251661,
+      "invocation_wall_clock_s": 192.03454636300012,
+      "phase_wall_clock_s": 190.2516463100037,
+      "seed": 4,
+      "sft_light_cer": 0.4849631519274376,
+      "sft_light_exact_match": 0.11904761904761904
+    }
+  ],
+  "degenerate_definition": "final GRPO CER > 0.9",
+  "degeneration_rate_varies_with_beta": true,
+  "experiment": "ablation_beta",
+  "per_beta": [
+    {
+      "beta": 0.0,
+      "cer": {
+        "max": 0.4824829931972789,
+        "mean": 0.442219387755102,
+        "min": 0.39329648526077093,
+        "n": 5,
+        "std": 0.0393897753423717,
+        "values": [
+          0.44869614512471656,
+          0.4824829931972789,
+          0.41054421768707483,
+          0.4760770975056689,
+          0.39329648526077093
+        ]
+      },
+      "degenerate_count": 0,
+      "degeneration_rate": 0.0,
+      "is_paper_value": false,
+      "mean_paired_delta": -0.02003401360544217,
+      "total_cells": 5
+    },
+    {
+      "beta": 0.01,
+      "cer": {
+        "max": 0.5196853741496599,
+        "mean": 0.44373015873015875,
+        "min": 0.3635204081632653,
+        "n": 5,
+        "std": 0.06119203130028666,
+        "values": [
+          0.4065759637188209,
+          0.3635204081632653,
+          0.5196853741496599,
+          0.4808248299319728,
+          0.4480442176870748
+        ]
+      },
+      "degenerate_count": 0,
+      "degeneration_rate": 0.0,
+      "is_paper_value": false,
+      "mean_paired_delta": -0.01852324263038546,
+      "total_cells": 5
+    },
+    {
+      "beta": 0.04,
+      "cer": {
+        "max": 1.0,
+        "mean": 0.5619019274376418,
+        "min": 0.3897534013605442,
+        "n": 5,
+        "std": 0.2519452563556841,
+        "values": [
+          0.4659438775510204,
+          1.0,
+          0.5428004535147393,
+          0.3897534013605442,
+          0.41101190476190474
+        ]
+      },
+      "degenerate_count": 1,
+      "degeneration_rate": 0.2,
+      "is_paper_value": true,
+      "mean_paired_delta": 0.09964852607709754,
+      "total_cells": 5
+    },
+    {
+      "beta": 0.1,
+      "cer": {
+        "max": 1.0,
+        "mean": 0.5694812925170067,
+        "min": 0.4174319727891157,
+        "n": 5,
+        "std": 0.24307743029428241,
+        "values": [
+          0.44518140589569155,
+          0.47586451247165534,
+          0.5089285714285714,
+          0.4174319727891157,
+          1.0
+        ]
+      },
+      "degenerate_count": 1,
+      "degeneration_rate": 0.2,
+      "is_paper_value": false,
+      "mean_paired_delta": 0.10722789115646261,
+      "total_cells": 5
+    },
+    {
+      "beta": 0.25,
+      "cer": {
+        "max": 0.6232001133786848,
+        "mean": 0.5059098639455782,
+        "min": 0.4212443310657596,
+        "n": 5,
+        "std": 0.07440627158062425,
+        "values": [
+          0.5019699546485261,
+          0.5114795918367347,
+          0.4212443310657596,
+          0.6232001133786848,
+          0.47165532879818595
+        ]
+      },
+      "degenerate_count": 0,
+      "degeneration_rate": 0.0,
+      "is_paper_value": false,
+      "mean_paired_delta": 0.04365646258503404,
+      "total_cells": 5
+    }
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "std_ddof": 1
+}

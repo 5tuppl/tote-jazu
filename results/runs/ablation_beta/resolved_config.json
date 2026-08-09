@@ -1,0 +1,71 @@
+{
+  "base_driver": "experiments/controlled_multiseed.py",
+  "base_driver_sha256": "0c4fa3ddc447646da2ebb64bfa8023f8c9eccb72a1d7a546cfe03de6bdb4a895",
+  "config": {
+    "beta_values": [
+      0.0,
+      0.01,
+      0.04,
+      0.1,
+      0.25
+    ],
+    "corpus": {
+      "seed": 7,
+      "size": 420,
+      "split_fraction": 0.8,
+      "split_seed": "run_seed"
+    },
+    "evaluation": {
+      "cer_aggregation": "mean_item_normalized_levenshtein",
+      "decode": "greedy",
+      "degenerate_cer_threshold": 0.9,
+      "max_output_length": 20,
+      "std_ddof": 1
+    },
+    "experiment": "ablation_beta",
+    "grpo": {
+      "chunk_steps": 300,
+      "group_size": 6,
+      "kl_beta": 0.04,
+      "learning_rate": 0.0008,
+      "log_every": 50,
+      "monitoring_items": 30,
+      "steps": 1500,
+      "temperature_end": 0.6,
+      "temperature_start": 1.1
+    },
+    "lookup_sft_full_metrics": "results/runs/controlled_multiseed/metrics_10seed.csv",
+    "model": {
+      "embedding_dim": 64,
+      "hidden_dim": 128
+    },
+    "output_dir": "results/runs/ablation_beta",
+    "paper_beta": 0.04,
+    "pilot": {
+      "beta": 0.04,
+      "projection_limit_seconds": 7200,
+      "seed": 0
+    },
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "sft": {
+      "batch_size": 1,
+      "full_steps": 2500,
+      "learning_rate": 0.001,
+      "light_steps": 900
+    }
+  },
+  "config_path": "configs/ablation_beta.json",
+  "device": "cpu",
+  "driver": "experiments/ablation_beta.py",
+  "driver_sha256": "ffc9a8d57e3338c51c9a1b84b91ce3ef925dadfb074eaad56548c0d6fe0c6c33",
+  "platform": "Linux-6.8.0-100-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "source_sha256": "6fe7a7df442ab7e45c55853d78cd2495c3e9204502497dd7e30432193e82b268",
+  "torch": "2.11.0+cu130"
+}

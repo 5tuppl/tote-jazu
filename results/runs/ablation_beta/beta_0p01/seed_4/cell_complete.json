@@ -1,0 +1,13 @@
+{
+  "beta": 0.01,
+  "checkpoint_files_remaining": [],
+  "degenerate": false,
+  "grpo_cer": 0.4480442176870748,
+  "grpo_exact_match": 0.10714285714285714,
+  "grpo_minus_sft_light_cer": -0.0369189342403628,
+  "invocation_wall_clock_s": 230.63287133099948,
+  "phase_wall_clock_s": 228.71372860800147,
+  "seed": 4,
+  "sft_light_cer": 0.4849631519274376,
+  "sft_light_exact_match": 0.11904761904761904
+}

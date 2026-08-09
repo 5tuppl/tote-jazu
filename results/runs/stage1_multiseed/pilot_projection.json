@@ -1,0 +1,13 @@
+{
+  "conditions": [
+    "clean",
+    "noisy"
+  ],
+  "exceeds_limit": false,
+  "pilot_invocation_wall_clock_s": 987.8386504199989,
+  "pilot_phase_wall_clock_s": 973.9414113259991,
+  "pilot_seed": 0,
+  "projected_total_seconds": 4939.193252099994,
+  "projection_limit_seconds": 7200,
+  "total_seeds": 5
+}

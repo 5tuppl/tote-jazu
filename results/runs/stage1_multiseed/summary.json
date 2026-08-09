@@ -1,0 +1,611 @@
+{
+  "archived_stage1_reproduction": {
+    "all_archived_metric_pairs_exactly_reproduced": false,
+    "archived_configuration": {
+      "grpo_steps": 1500,
+      "sft_full_steps": 3000,
+      "sft_light_steps": 1200,
+      "split_seed": 3,
+      "training_seed": 0
+    },
+    "comparison_scope": "Archived results/stage1_results.json values, which are not present in the current checked-in manuscript.",
+    "comparisons": [
+      {
+        "archived_cer": 0.11587742504409171,
+        "archived_cer_inside_observed_range": true,
+        "archived_exact_inside_observed_range": true,
+        "archived_exact_match": 0.5944444444444444,
+        "archived_steps": null,
+        "condition": "clean",
+        "exact_metric_pair_matching_seeds": [
+          3
+        ],
+        "exactly_reproduced": true,
+        "system": "lookup"
+      },
+      {
+        "archived_cer": 0.26414902998236334,
+        "archived_cer_inside_observed_range": false,
+        "archived_exact_inside_observed_range": false,
+        "archived_exact_match": 0.26666666666666666,
+        "archived_steps": 1200,
+        "condition": "clean",
+        "exact_metric_pair_matching_seeds": [],
+        "exactly_reproduced": false,
+        "system": "sft_light"
+      },
+      {
+        "archived_cer": 0.2743033509700176,
+        "archived_cer_inside_observed_range": false,
+        "archived_exact_inside_observed_range": true,
+        "archived_exact_match": 0.32222222222222224,
+        "archived_steps": null,
+        "condition": "clean",
+        "exact_metric_pair_matching_seeds": [],
+        "exactly_reproduced": false,
+        "system": "grpo"
+      },
+      {
+        "archived_cer": 0.23782407407407405,
+        "archived_cer_inside_observed_range": false,
+        "archived_exact_inside_observed_range": true,
+        "archived_exact_match": 0.5277777777777778,
+        "archived_steps": 3000,
+        "condition": "clean",
+        "exact_metric_pair_matching_seeds": [],
+        "exactly_reproduced": false,
+        "system": "sft_full"
+      },
+      {
+        "archived_cer": 0.21940917107583774,
+        "archived_cer_inside_observed_range": true,
+        "archived_exact_inside_observed_range": true,
+        "archived_exact_match": 0.2777777777777778,
+        "archived_steps": null,
+        "condition": "noisy",
+        "exact_metric_pair_matching_seeds": [
+          3
+        ],
+        "exactly_reproduced": true,
+        "system": "lookup"
+      },
+      {
+        "archived_cer": 0.36549603174603174,
+        "archived_cer_inside_observed_range": true,
+        "archived_exact_inside_observed_range": false,
+        "archived_exact_match": 0.16111111111111112,
+        "archived_steps": 1200,
+        "condition": "noisy",
+        "exact_metric_pair_matching_seeds": [],
+        "exactly_reproduced": false,
+        "system": "sft_light"
+      },
+      {
+        "archived_cer": 0.3650661375661376,
+        "archived_cer_inside_observed_range": true,
+        "archived_exact_inside_observed_range": true,
+        "archived_exact_match": 0.1388888888888889,
+        "archived_steps": null,
+        "condition": "noisy",
+        "exact_metric_pair_matching_seeds": [],
+        "exactly_reproduced": false,
+        "system": "grpo"
+      },
+      {
+        "archived_cer": 0.26452821869488535,
+        "archived_cer_inside_observed_range": true,
+        "archived_exact_inside_observed_range": true,
+        "archived_exact_match": 0.3,
+        "archived_steps": 3000,
+        "condition": "noisy",
+        "exact_metric_pair_matching_seeds": [],
+        "exactly_reproduced": false,
+        "system": "sft_full"
+      }
+    ],
+    "current_checked_in_manuscript_contains_stage1_numbers": false,
+    "new_configuration_seed_rule": "training_seed = split_seed = run seed (0-4)",
+    "source": "results/stage1_results.json",
+    "source_sha256": "b79d297e4df41987cd51585374fcf7f071b082c034684bc179e916feacd42cd9"
+  },
+  "conditions": {
+    "clean": {
+      "grpo_minus_sft_light": {
+        "degenerate_count": 0,
+        "degenerate_definition": "final GRPO CER > 0.9",
+        "delta_definition": "GRPO CER minus SFT-light CER; negative favors GRPO",
+        "mean_delta": 0.028417989417989425,
+        "paired_results": [
+          {
+            "direction": "worsens",
+            "grpo_cer": 0.2510978835978836,
+            "grpo_minus_sft_light_cer": 0.05058641975308645,
+            "seed": 0,
+            "sft_light_cer": 0.20051146384479715
+          },
+          {
+            "direction": "improves",
+            "grpo_cer": 0.1718099647266314,
+            "grpo_minus_sft_light_cer": -0.03846781305114638,
+            "seed": 1,
+            "sft_light_cer": 0.21027777777777779
+          },
+          {
+            "direction": "worsens",
+            "grpo_cer": 0.2313183421516755,
+            "grpo_minus_sft_light_cer": 0.03398368606701943,
+            "seed": 2,
+            "sft_light_cer": 0.19733465608465606
+          },
+          {
+            "direction": "worsens",
+            "grpo_cer": 0.25333994708994706,
+            "grpo_minus_sft_light_cer": 0.020619488536155167,
+            "seed": 3,
+            "sft_light_cer": 0.2327204585537919
+          },
+          {
+            "direction": "worsens",
+            "grpo_cer": 0.2513536155202822,
+            "grpo_minus_sft_light_cer": 0.07536816578483246,
+            "seed": 4,
+            "sft_light_cer": 0.17598544973544972
+          }
+        ],
+        "total_seeds": 5,
+        "wilcoxon_signed_rank": {
+          "absolute_rank_ties": false,
+          "alternative": "two-sided",
+          "exact_p_value": 0.3125,
+          "exact_p_value_fraction": "10/32",
+          "extreme_assignments": 10,
+          "method": "exact enumeration of all sign assignments",
+          "n_nonzero": 5,
+          "n_total": 5,
+          "significant_at_0_05": false,
+          "statistic": 3.0,
+          "total_assignments": 32,
+          "w_minus": 3.0,
+          "w_plus": 12.0,
+          "zero_method": "discard zero deltas"
+        }
+      },
+      "sft_full_minus_lookup": {
+        "delta_definition": "SFT-full CER minus lookup CER; negative favors SFT-full",
+        "mean_delta": 0.0326957671957672,
+        "paired_results": [
+          {
+            "direction": "sft_full_better",
+            "lookup_cer": 0.09850308641975308,
+            "seed": 0,
+            "sft_full_cer": 0.06746031746031746,
+            "sft_full_minus_lookup_cer": -0.031042768959435627
+          },
+          {
+            "direction": "lookup_better",
+            "lookup_cer": 0.09488536155202822,
+            "seed": 1,
+            "sft_full_cer": 0.20175705467372135,
+            "sft_full_minus_lookup_cer": 0.10687169312169313
+          },
+          {
+            "direction": "lookup_better",
+            "lookup_cer": 0.11188271604938271,
+            "seed": 2,
+            "sft_full_cer": 0.19236552028218695,
+            "sft_full_minus_lookup_cer": 0.08048280423280424
+          },
+          {
+            "direction": "sft_full_better",
+            "lookup_cer": 0.11587742504409171,
+            "seed": 3,
+            "sft_full_cer": 0.1021274250440917,
+            "sft_full_minus_lookup_cer": -0.013750000000000012
+          },
+          {
+            "direction": "lookup_better",
+            "lookup_cer": 0.1286243386243386,
+            "seed": 4,
+            "sft_full_cer": 0.14954144620811288,
+            "sft_full_minus_lookup_cer": 0.02091710758377427
+          }
+        ],
+        "wilcoxon_signed_rank": {
+          "absolute_rank_ties": false,
+          "alternative": "two-sided",
+          "exact_p_value": 0.4375,
+          "exact_p_value_fraction": "14/32",
+          "extreme_assignments": 14,
+          "method": "exact enumeration of all sign assignments",
+          "n_nonzero": 5,
+          "n_total": 5,
+          "significant_at_0_05": false,
+          "statistic": 4.0,
+          "total_assignments": 32,
+          "w_minus": 4.0,
+          "w_plus": 11.0,
+          "zero_method": "discard zero deltas"
+        }
+      },
+      "systems": {
+        "grpo": {
+          "cer": {
+            "max": 0.25333994708994706,
+            "mean": 0.23178395061728393,
+            "min": 0.1718099647266314,
+            "n": 5,
+            "std": 0.03470503043644983,
+            "values": [
+              0.2510978835978836,
+              0.1718099647266314,
+              0.2313183421516755,
+              0.25333994708994706,
+              0.2513536155202822
+            ]
+          },
+          "exact_match": {
+            "max": 0.4388888888888889,
+            "mean": 0.32333333333333336,
+            "min": 0.2611111111111111,
+            "n": 5,
+            "std": 0.06954437254793819,
+            "values": [
+              0.2611111111111111,
+              0.4388888888888889,
+              0.32222222222222224,
+              0.2777777777777778,
+              0.31666666666666665
+            ]
+          }
+        },
+        "lookup": {
+          "cer": {
+            "max": 0.1286243386243386,
+            "mean": 0.10995458553791887,
+            "min": 0.09488536155202822,
+            "n": 5,
+            "std": 0.013652616406602189,
+            "values": [
+              0.09850308641975308,
+              0.09488536155202822,
+              0.11188271604938271,
+              0.11587742504409171,
+              0.1286243386243386
+            ]
+          },
+          "exact_match": {
+            "max": 0.6777777777777778,
+            "mean": 0.6322222222222222,
+            "min": 0.5944444444444444,
+            "n": 5,
+            "std": 0.03672554195786315,
+            "values": [
+              0.6777777777777778,
+              0.6444444444444445,
+              0.65,
+              0.5944444444444444,
+              0.5944444444444444
+            ]
+          }
+        },
+        "sft_full": {
+          "cer": {
+            "max": 0.20175705467372135,
+            "mean": 0.14265035273368606,
+            "min": 0.06746031746031746,
+            "n": 5,
+            "std": 0.05768088145309389,
+            "values": [
+              0.06746031746031746,
+              0.20175705467372135,
+              0.19236552028218695,
+              0.1021274250440917,
+              0.14954144620811288
+            ]
+          },
+          "exact_match": {
+            "max": 0.7888888888888889,
+            "mean": 0.5766666666666667,
+            "min": 0.43333333333333335,
+            "n": 5,
+            "std": 0.13857742855062544,
+            "values": [
+              0.7888888888888889,
+              0.43333333333333335,
+              0.48333333333333334,
+              0.6222222222222222,
+              0.5555555555555556
+            ]
+          }
+        },
+        "sft_light": {
+          "cer": {
+            "max": 0.2327204585537919,
+            "mean": 0.2033659611992945,
+            "min": 0.17598544973544972,
+            "n": 5,
+            "std": 0.02063781073602662,
+            "values": [
+              0.20051146384479715,
+              0.21027777777777779,
+              0.19733465608465606,
+              0.2327204585537919,
+              0.17598544973544972
+            ]
+          },
+          "exact_match": {
+            "max": 0.4777777777777778,
+            "mean": 0.4477777777777778,
+            "min": 0.4,
+            "n": 5,
+            "std": 0.029292058503253483,
+            "values": [
+              0.4444444444444444,
+              0.45555555555555555,
+              0.46111111111111114,
+              0.4,
+              0.4777777777777778
+            ]
+          }
+        }
+      }
+    },
+    "noisy": {
+      "grpo_minus_sft_light": {
+        "degenerate_count": 0,
+        "degenerate_definition": "final GRPO CER > 0.9",
+        "delta_definition": "GRPO CER minus SFT-light CER; negative favors GRPO",
+        "mean_delta": 0.016259700176366854,
+        "paired_results": [
+          {
+            "direction": "worsens",
+            "grpo_cer": 0.44643077601410935,
+            "grpo_minus_sft_light_cer": 0.08676587301587307,
+            "seed": 0,
+            "sft_light_cer": 0.3596649029982363
+          },
+          {
+            "direction": "worsens",
+            "grpo_cer": 0.37045855379188714,
+            "grpo_minus_sft_light_cer": 0.0330842151675485,
+            "seed": 1,
+            "sft_light_cer": 0.33737433862433863
+          },
+          {
+            "direction": "improves",
+            "grpo_cer": 0.3880379188712522,
+            "grpo_minus_sft_light_cer": -0.00338403880070548,
+            "seed": 2,
+            "sft_light_cer": 0.3914219576719577
+          },
+          {
+            "direction": "improves",
+            "grpo_cer": 0.3555004409171076,
+            "grpo_minus_sft_light_cer": -0.06414902998236333,
+            "seed": 3,
+            "sft_light_cer": 0.4196494708994709
+          },
+          {
+            "direction": "worsens",
+            "grpo_cer": 0.3847420634920635,
+            "grpo_minus_sft_light_cer": 0.028981481481481497,
+            "seed": 4,
+            "sft_light_cer": 0.355760582010582
+          }
+        ],
+        "total_seeds": 5,
+        "wilcoxon_signed_rank": {
+          "absolute_rank_ties": false,
+          "alternative": "two-sided",
+          "exact_p_value": 0.625,
+          "exact_p_value_fraction": "20/32",
+          "extreme_assignments": 20,
+          "method": "exact enumeration of all sign assignments",
+          "n_nonzero": 5,
+          "n_total": 5,
+          "significant_at_0_05": false,
+          "statistic": 5.0,
+          "total_assignments": 32,
+          "w_minus": 5.0,
+          "w_plus": 10.0,
+          "zero_method": "discard zero deltas"
+        }
+      },
+      "sft_full_minus_lookup": {
+        "delta_definition": "SFT-full CER minus lookup CER; negative favors SFT-full",
+        "mean_delta": 0.059982804232804235,
+        "paired_results": [
+          {
+            "direction": "lookup_better",
+            "lookup_cer": 0.20703924162257495,
+            "seed": 0,
+            "sft_full_cer": 0.31123456790123455,
+            "sft_full_minus_lookup_cer": 0.1041953262786596
+          },
+          {
+            "direction": "lookup_better",
+            "lookup_cer": 0.21675925925925926,
+            "seed": 1,
+            "sft_full_cer": 0.26601851851851854,
+            "sft_full_minus_lookup_cer": 0.04925925925925928
+          },
+          {
+            "direction": "lookup_better",
+            "lookup_cer": 0.23423500881834214,
+            "seed": 2,
+            "sft_full_cer": 0.26891975308641974,
+            "sft_full_minus_lookup_cer": 0.034684744268077605
+          },
+          {
+            "direction": "lookup_better",
+            "lookup_cer": 0.21940917107583774,
+            "seed": 3,
+            "sft_full_cer": 0.26425705467372135,
+            "sft_full_minus_lookup_cer": 0.04484788359788361
+          },
+          {
+            "direction": "lookup_better",
+            "lookup_cer": 0.23293871252204584,
+            "seed": 4,
+            "sft_full_cer": 0.29986552028218694,
+            "sft_full_minus_lookup_cer": 0.0669268077601411
+          }
+        ],
+        "wilcoxon_signed_rank": {
+          "absolute_rank_ties": false,
+          "alternative": "two-sided",
+          "exact_p_value": 0.0625,
+          "exact_p_value_fraction": "2/32",
+          "extreme_assignments": 2,
+          "method": "exact enumeration of all sign assignments",
+          "n_nonzero": 5,
+          "n_total": 5,
+          "significant_at_0_05": false,
+          "statistic": 0.0,
+          "total_assignments": 32,
+          "w_minus": 0.0,
+          "w_plus": 15.0,
+          "zero_method": "discard zero deltas"
+        }
+      },
+      "systems": {
+        "grpo": {
+          "cer": {
+            "max": 0.44643077601410935,
+            "mean": 0.38903395061728396,
+            "min": 0.3555004409171076,
+            "n": 5,
+            "std": 0.034580881929185896,
+            "values": [
+              0.44643077601410935,
+              0.37045855379188714,
+              0.3880379188712522,
+              0.3555004409171076,
+              0.3847420634920635
+            ]
+          },
+          "exact_match": {
+            "max": 0.17777777777777778,
+            "mean": 0.11777777777777777,
+            "min": 0.08333333333333333,
+            "n": 5,
+            "std": 0.039557740264262,
+            "values": [
+              0.1111111111111111,
+              0.13333333333333333,
+              0.08333333333333333,
+              0.17777777777777778,
+              0.08333333333333333
+            ]
+          }
+        },
+        "lookup": {
+          "cer": {
+            "max": 0.23423500881834214,
+            "mean": 0.222076278659612,
+            "min": 0.20703924162257495,
+            "n": 5,
+            "std": 0.011481766300410194,
+            "values": [
+              0.20703924162257495,
+              0.21675925925925926,
+              0.23423500881834214,
+              0.21940917107583774,
+              0.23293871252204584
+            ]
+          },
+          "exact_match": {
+            "max": 0.3388888888888889,
+            "mean": 0.2866666666666667,
+            "min": 0.26666666666666666,
+            "n": 5,
+            "std": 0.029554302396156425,
+            "values": [
+              0.3388888888888889,
+              0.26666666666666666,
+              0.2722222222222222,
+              0.2777777777777778,
+              0.2777777777777778
+            ]
+          }
+        },
+        "sft_full": {
+          "cer": {
+            "max": 0.31123456790123455,
+            "mean": 0.2820590828924162,
+            "min": 0.26425705467372135,
+            "n": 5,
+            "std": 0.02188111080303465,
+            "values": [
+              0.31123456790123455,
+              0.26601851851851854,
+              0.26891975308641974,
+              0.26425705467372135,
+              0.29986552028218694
+            ]
+          },
+          "exact_match": {
+            "max": 0.3277777777777778,
+            "mean": 0.3011111111111111,
+            "min": 0.2611111111111111,
+            "n": 5,
+            "std": 0.027888667551135844,
+            "values": [
+              0.29444444444444445,
+              0.3277777777777778,
+              0.29444444444444445,
+              0.3277777777777778,
+              0.2611111111111111
+            ]
+          }
+        },
+        "sft_light": {
+          "cer": {
+            "max": 0.4196494708994709,
+            "mean": 0.3727742504409171,
+            "min": 0.33737433862433863,
+            "n": 5,
+            "std": 0.032632410799941135,
+            "values": [
+              0.3596649029982363,
+              0.33737433862433863,
+              0.3914219576719577,
+              0.4196494708994709,
+              0.355760582010582
+            ]
+          },
+          "exact_match": {
+            "max": 0.22777777777777777,
+            "mean": 0.1922222222222222,
+            "min": 0.17777777777777778,
+            "n": 5,
+            "std": 0.020260647254233856,
+            "values": [
+              0.22777777777777777,
+              0.18888888888888888,
+              0.18333333333333332,
+              0.18333333333333332,
+              0.17777777777777778
+            ]
+          }
+        }
+      }
+    }
+  },
+  "configuration": {
+    "grpo_chunk_steps": 300,
+    "grpo_kl_beta": 0.04,
+    "grpo_steps": 1500,
+    "sft_full_steps": 3000,
+    "sft_light_steps": 1200
+  },
+  "experiment": "stage1_multiseed",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "std_ddof": 1
+}

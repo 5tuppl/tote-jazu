@@ -1,0 +1,10 @@
+{
+  "cer": 0.09488536155202822,
+  "exact_match": 0.6444444444444445,
+  "seed": 1,
+  "split_seed": 1,
+  "system": "lookup",
+  "test_items": 180,
+  "training_seed": null,
+  "wall_clock_s": 0.0057778730006248225
+}
