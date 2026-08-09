@@ -1,0 +1,82 @@
+{
+  "family_name": "reported_ten_seed_submitted_config_comparisons",
+  "family_size": 5,
+  "alpha": 0.05,
+  "family_definition": [
+    "controlled: GRPO CER versus SFT-light CER",
+    "submitted Stage 1 clean: GRPO CER versus SFT-light CER",
+    "submitted Stage 1 noisy: GRPO CER versus SFT-light CER",
+    "submitted Stage 1 clean: SFT-full CER versus lookup CER",
+    "submitted Stage 1 noisy: SFT-full CER versus lookup CER"
+  ],
+  "method": {
+    "name": "Holm-Bonferroni step-down",
+    "ordering": "ascending raw exact p-value",
+    "adjustment": "max over the current and all preceding ordered tests of (family_size - rank + 1) times raw p, capped at 1"
+  },
+  "tests": [
+    {
+      "id": "submitted_stage1_noisy_sft_full_vs_lookup",
+      "source": "results/runs/stage1_submitted_config/summary_10seed.json",
+      "source_path": "conditions.noisy.sft_full_minus_lookup.wilcoxon_signed_rank",
+      "alternative": "two-sided",
+      "holm_rank": 1,
+      "holm_multiplier": 5,
+      "raw_exact_p_value": 0.001953125,
+      "raw_exact_p_value_fraction": "2/1024",
+      "holm_adjusted_p_value": 0.009765625,
+      "reject_at_0_05": true
+    },
+    {
+      "id": "submitted_stage1_clean_sft_full_vs_lookup",
+      "source": "results/runs/stage1_submitted_config/summary_10seed.json",
+      "source_path": "conditions.clean.sft_full_minus_lookup.wilcoxon_signed_rank",
+      "alternative": "two-sided",
+      "holm_rank": 2,
+      "holm_multiplier": 4,
+      "raw_exact_p_value": 0.01953125,
+      "raw_exact_p_value_fraction": "20/1024",
+      "holm_adjusted_p_value": 0.078125,
+      "reject_at_0_05": false
+    },
+    {
+      "id": "submitted_stage1_noisy_grpo_vs_sft_light",
+      "source": "results/runs/stage1_submitted_config/summary_10seed.json",
+      "source_path": "conditions.noisy.grpo_minus_sft_light.wilcoxon_signed_rank",
+      "alternative": "two-sided",
+      "holm_rank": 3,
+      "holm_multiplier": 3,
+      "raw_exact_p_value": 0.375,
+      "raw_exact_p_value_fraction": "384/1024",
+      "holm_adjusted_p_value": 1.0,
+      "reject_at_0_05": false
+    },
+    {
+      "id": "controlled_grpo_vs_sft_light",
+      "source": "results/runs/controlled_multiseed/summary_10seed.json",
+      "source_path": "wilcoxon_signed_rank",
+      "alternative": "two-sided",
+      "holm_rank": 4,
+      "holm_multiplier": 2,
+      "raw_exact_p_value": 0.431640625,
+      "raw_exact_p_value_fraction": "442/1024",
+      "holm_adjusted_p_value": 1.0,
+      "reject_at_0_05": false
+    },
+    {
+      "id": "submitted_stage1_clean_grpo_vs_sft_light",
+      "source": "results/runs/stage1_submitted_config/summary_10seed.json",
+      "source_path": "conditions.clean.grpo_minus_sft_light.wilcoxon_signed_rank",
+      "alternative": "two-sided",
+      "holm_rank": 5,
+      "holm_multiplier": 1,
+      "raw_exact_p_value": 0.921875,
+      "raw_exact_p_value_fraction": "944/1024",
+      "holm_adjusted_p_value": 1.0,
+      "reject_at_0_05": false
+    }
+  ],
+  "rejections": [
+    "submitted_stage1_noisy_sft_full_vs_lookup"
+  ]
+}

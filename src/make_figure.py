@@ -1,6 +1,8 @@
 """Build the GRPO learning-curve figure (vector PDF) for the paper."""
 import json, os, shutil
 import matplotlib; matplotlib.use("Agg")
+matplotlib.rcParams['pdf.fonttype'] = 42
+matplotlib.rcParams['ps.fonttype'] = 42
 import matplotlib.pyplot as plt
 
 curve = json.load(open("grpo_curve.json"))
